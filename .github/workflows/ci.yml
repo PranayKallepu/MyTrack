@@ -1,0 +1,54 @@
+# Quality gate from CLAUDE.md: Ruff, pytest, ESLint, tsc --noEmit, Vitest on every push.
+name: CI
+
+on:
+  push:
+  pull_request:
+
+jobs:
+  backend:
+    runs-on: ubuntu-latest
+    services:
+      postgres:
+        image: postgres:18
+        env:
+          POSTGRES_USER: mytrack
+          POSTGRES_PASSWORD: ci-only-password
+          POSTGRES_DB: mytrack_test
+        ports: ["5432:5432"]
+        options: >-
+          --health-cmd "pg_isready -U mytrack" --health-interval 5s --health-retries 10
+    env:
+      # DATABASE_URL is only read, never connected to, by the tests; it must differ from the test URL.
+      DATABASE_URL: postgresql+psycopg://mytrack:ci-only-password@localhost:5432/mytrack_unused
+      TEST_DATABASE_URL: postgresql+psycopg://mytrack:ci-only-password@localhost:5432/mytrack_test
+      JWT_SECRET: ci-only-secret-not-used-anywhere-else
+      COOKIE_SECURE: "false"
+    defaults:
+      run:
+        working-directory: backend
+    steps:
+      - uses: actions/checkout@v4
+      - uses: astral-sh/setup-uv@v6
+      - run: uv sync --locked
+      - run: uv run ruff check .
+      - run: uv run ruff format --check .
+      - run: uv run pytest
+
+  frontend:
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: frontend
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+          cache: npm
+          cache-dependency-path: frontend/package-lock.json
+      - run: npm ci
+      - run: npm run lint
+      - run: npm run typecheck
+      - run: npm test
+      - run: npm run format:check
