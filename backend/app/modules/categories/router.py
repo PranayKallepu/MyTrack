@@ -1,0 +1,51 @@
+import uuid
+from typing import Annotated
+
+from fastapi import APIRouter, Depends, status
+from sqlalchemy.orm import Session
+
+from app.core.db import get_db
+from app.core.schemas import OrderRequest
+from app.modules.auth.dependencies import get_current_user
+from app.modules.categories import service
+from app.modules.categories.schemas import (
+    CategoryCreate,
+    CategoryOut,
+    CategoryUpdate,
+    CategoryWithProgress,
+)
+
+router = APIRouter(tags=["categories"], dependencies=[Depends(get_current_user)])
+Db = Annotated[Session, Depends(get_db)]
+
+
+@router.get("/projects/{project_id}/categories", response_model=list[CategoryWithProgress])
+def list_categories(project_id: uuid.UUID, db: Db) -> list[CategoryWithProgress]:
+    return [
+        CategoryWithProgress(**CategoryOut.model_validate(c).model_dump(), progress=p)
+        for c, p in service.list_with_progress(db, project_id)
+    ]
+
+
+@router.post(
+    "/projects/{project_id}/categories",
+    response_model=CategoryOut,
+    status_code=status.HTTP_201_CREATED,
+)
+def create_category(project_id: uuid.UUID, body: CategoryCreate, db: Db) -> CategoryOut:
+    return CategoryOut.model_validate(service.create_category(db, project_id, body.name))
+
+
+@router.patch("/categories/{category_id}", response_model=CategoryOut)
+def update_category(category_id: uuid.UUID, body: CategoryUpdate, db: Db) -> CategoryOut:
+    return CategoryOut.model_validate(service.rename_category(db, category_id, body.name))
+
+
+@router.delete("/categories/{category_id}", status_code=status.HTTP_204_NO_CONTENT)
+def delete_category(category_id: uuid.UUID, db: Db) -> None:
+    service.delete_category(db, category_id)
+
+
+@router.put("/projects/{project_id}/categories/order", status_code=status.HTTP_204_NO_CONTENT)
+def reorder_categories(project_id: uuid.UUID, body: OrderRequest, db: Db) -> None:
+    service.reorder_categories(db, project_id, body.ids)
