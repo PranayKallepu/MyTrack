@@ -1,0 +1,8 @@
+@import 'tailwindcss';
+
+/* md (768–1023px): the sidebar collapses to icons; labels return at lg and in the phone drawer. */
+@media (min-width: 768px) and (max-width: 1023px) {
+  .sidebar-collapsed:not(.fixed) .sidebar-label {
+    display: none;
+  }
+}
