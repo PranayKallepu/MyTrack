@@ -1,0 +1,28 @@
+import type { TaskStatus } from '../api/types'
+import Dropdown from './Dropdown'
+import { STATUSES, STATUS_LABELS } from './labels'
+
+const COLORS: Record<TaskStatus, string> = {
+  todo: 'bg-gray-100 text-gray-700',
+  in_progress: 'bg-indigo-100 text-indigo-700',
+  blocked: 'bg-red-100 text-red-700',
+  done: 'bg-green-100 text-green-700',
+}
+
+export default function StatusChip({
+  value,
+  onChange,
+}: {
+  value: TaskStatus
+  onChange: (value: TaskStatus) => void
+}) {
+  return (
+    <Dropdown
+      label="Status"
+      value={value}
+      onChange={onChange}
+      options={STATUSES.map((s) => ({ value: s, label: STATUS_LABELS[s] }))}
+      className={COLORS[value]}
+    />
+  )
+}

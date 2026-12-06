@@ -1,0 +1,93 @@
+import { NavLink, useMatch } from 'react-router'
+import SortableList, { DragHandle } from '../components/SortableList'
+import { ColorDot } from '../features/projects/ColorPicker'
+import { useProjects, useReorderProjects } from '../features/projects/useProjects'
+
+interface Props {
+  search: string
+  onNewProject: () => void
+  onNavigate: () => void
+}
+
+const linkClass = ({ isActive }: { isActive: boolean }) =>
+  `flex items-center gap-2 rounded-md px-2 py-1.5 text-sm ${
+    isActive ? 'bg-indigo-50 font-medium text-indigo-700' : 'text-gray-700 hover:bg-gray-100'
+  }`
+
+export default function Sidebar({ search, onNewProject, onNavigate }: Props) {
+  const projects = useProjects('active')
+  const reorder = useReorderProjects()
+  const inProject = useMatch('/projects/:projectId/*')
+  const query = search.trim().toLowerCase()
+  const visible = (projects.data ?? []).filter((p) => p.name.toLowerCase().includes(query))
+
+  return (
+    <nav aria-label="Main" className="flex h-full flex-col gap-4 overflow-y-auto p-3">
+      <NavLink to="/" end className={linkClass} onClick={onNavigate}>
+        <span aria-hidden="true">▦</span>
+        <span className="sidebar-label">Dashboard</span>
+      </NavLink>
+
+      <div>
+        <h2 className="sidebar-label mb-1 px-2 text-xs font-semibold tracking-wide text-gray-500 uppercase">
+          Projects
+        </h2>
+        {projects.isPending && <p className="sidebar-label px-2 text-sm text-gray-400">Loading…</p>}
+        {projects.isError && (
+          <p className="sidebar-label px-2 text-sm text-red-600">Could not load projects.</p>
+        )}
+        <SortableList
+          items={visible}
+          // Reordering a filtered list would drop the hidden ids, so only allow it unfiltered.
+          onReorder={(ids) => !query && reorder.mutate(ids)}
+          renderItem={(project, handle) => (
+            <div className="group flex items-center">
+              <NavLink
+                to={`/projects/${project.id}`}
+                className={(state) => `${linkClass(state)} min-w-0 flex-1`}
+                onClick={onNavigate}
+                title={project.name}
+              >
+                <ColorDot color={project.color} />
+                <span className="sidebar-label flex-1 truncate">{project.name}</span>
+                <span className="sidebar-label text-xs text-gray-500 tabular-nums">
+                  {project.progress.total ? `${project.progress.percent}%` : '–'}
+                </span>
+              </NavLink>
+              {!query && (
+                <span className="sidebar-label">
+                  <DragHandle handle={handle} label={`Reorder ${project.name}`} />
+                </span>
+              )}
+            </div>
+          )}
+        />
+        <button
+          type="button"
+          onClick={onNewProject}
+          className="mt-1 flex w-full items-center gap-2 rounded-md px-2 py-1.5 text-sm text-indigo-600 hover:bg-indigo-50"
+        >
+          <span aria-hidden="true">＋</span>
+          <span className="sidebar-label">New project</span>
+        </button>
+      </div>
+
+      <div className="mt-auto space-y-1">
+        <NavLink to="/archived" className={linkClass} onClick={onNavigate}>
+          <span aria-hidden="true">🗄</span>
+          <span className="sidebar-label">Archived</span>
+        </NavLink>
+        {inProject && (
+          <NavLink
+            to={`/projects/${inProject.params.projectId}/settings`}
+            className={linkClass}
+            onClick={onNavigate}
+          >
+            <span aria-hidden="true">⚙</span>
+            <span className="sidebar-label">Settings</span>
+          </NavLink>
+        )}
+      </div>
+    </nav>
+  )
+}
