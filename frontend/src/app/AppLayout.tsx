@@ -4,6 +4,7 @@ import { Outlet } from 'react-router'
 import Skeleton from '../components/Skeleton'
 import NewProjectModal from '../features/projects/NewProjectModal'
 import { useLogout, useMe } from '../features/auth/useAuth'
+import ThemeToggle from '../features/theme/ThemeToggle'
 import { useServerUnreachable } from './serverStatus'
 import Sidebar from './Sidebar'
 
@@ -43,6 +44,7 @@ export default function AppLayout() {
           onChange={(event) => setSearch(event.target.value)}
           className="ml-auto w-36 rounded-md border border-gray-300 px-3 py-1 text-sm focus:border-indigo-500 focus:outline-none sm:ml-6 sm:w-56"
         />
+        <ThemeToggle />
         <ProfileMenu />
       </header>
 
@@ -86,7 +88,7 @@ function ProfileMenu() {
   const logout = useLogout()
   const [open, setOpen] = useState(false)
   return (
-    <div className="relative ml-auto">
+    <div className="relative">
       <button
         type="button"
         aria-haspopup="menu"
