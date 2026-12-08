@@ -1,4 +1,4 @@
-# Render Blueprint: deploys the FastAPI backend. Database lives on Neon (see README, Deployment).
+# Render Blueprint: deploys the FastAPI backend. Database lives on Aiven (see README, Deployment).
 services:
   - type: web
     name: mytrack-api
@@ -9,7 +9,7 @@ services:
     healthCheckPath: /api/v1/health
     envVars:
       - key: DATABASE_URL
-        sync: false # paste the Neon URL in the Render dashboard
+        sync: false # paste the Aiven URL (postgresql+psycopg://...?sslmode=require) in the Render dashboard
       - key: JWT_SECRET
         generateValue: true
       - key: COOKIE_SECURE

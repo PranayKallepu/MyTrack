@@ -90,15 +90,27 @@ uv run alembic upgrade head
 
 ## Deployment (free tier)
 
-Frontend on Vercel, backend on Render, PostgreSQL on Neon. Free-tier limits change; check each provider.
+Frontend on Vercel, backend on Render, PostgreSQL on Aiven (free plan, always on, no auto-pause). Free-tier limits change; check each provider.
 
-1. **Neon:** create a project and copy the connection string. Change the scheme to `postgresql+psycopg://` and keep `?sslmode=require`.
-2. **Render:** New > Blueprint, pick this repo (`render.yaml`). Paste the Neon URL as `DATABASE_URL` when asked. `JWT_SECRET` is generated; `COOKIE_SECURE` is `true`. Migrations run on every start.
-3. **First user:** run once on your machine against Neon: `cd backend; $env:DATABASE_URL="<neon url>"; uv run python -m app.scripts.create_user you@example.com` (it prompts for a password).
+1. **Aiven:** create a free PostgreSQL service and copy the connection details. Build the URL as `postgresql+psycopg://USER:PASSWORD@HOST:PORT/defaultdb?sslmode=require`. The port is not 5432, and SSL is required.
+2. **Render:** New > Blueprint, pick this repo (`render.yaml`). Paste the Aiven URL as `DATABASE_URL` when asked. `JWT_SECRET` is generated; `COOKIE_SECURE` is `true`. Migrations run on every start.
+3. **First user:** run once on your machine against Aiven: `cd backend; $env:DATABASE_URL="<aiven url>"; uv run python -m app.scripts.create_user you@example.com` (it prompts for a password).
 4. **Vercel:** import the repo, root directory `frontend`, framework Vite. Edit the `destination` in `frontend/vercel.json` to your Render URL (`https://<service>.onrender.com`). The `/api` rewrite keeps the browser on one origin, so the session cookie works without CORS.
 5. Open the Vercel URL and log in. The free Render service sleeps when idle, so the first request can take up to a minute.
 
 Never commit real secrets; set them in the provider dashboards.
+
+### Moving an existing database (for example from Neon to Aiven)
+
+Use plain `postgresql://` URLs with `pg_dump` and `pg_restore` (they do not accept the `+psycopg` scheme):
+
+```bash
+pg_dump "<old url>" -F c --no-owner -f mytrack.dump
+pg_restore -d "<aiven url>" --no-owner --clean --if-exists mytrack.dump
+```
+
+Then set the new `DATABASE_URL` in Render and redeploy. Aiven may power off a free service after long inactivity; regular use avoids this.
+
 ## Backups
 
 ```bash
