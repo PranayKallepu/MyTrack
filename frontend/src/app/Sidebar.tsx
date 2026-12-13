@@ -16,7 +16,7 @@ interface Props {
 
 const linkClass = ({ isActive }: { isActive: boolean }) =>
   `flex items-center gap-2 rounded-md px-2 py-1.5 text-sm ${
-    isActive ? 'bg-indigo-50 font-medium text-indigo-700' : 'text-gray-700 hover:bg-gray-100'
+    isActive ? 'bg-primary-50 font-medium text-primary-700' : 'text-gray-700 hover:bg-gray-100'
   }`
 
 export default function Sidebar({ search, onNewProject, onNewCategory, onNavigate }: Props) {
@@ -75,7 +75,7 @@ export default function Sidebar({ search, onNewProject, onNewCategory, onNavigat
         <button
           type="button"
           onClick={onNewProject}
-          className="mt-1 flex w-full items-center gap-2 rounded-md px-2 py-1.5 text-sm text-indigo-600 hover:bg-indigo-50"
+          className="mt-1 flex w-full items-center gap-2 rounded-md px-2 py-1.5 text-sm text-primary-600 hover:bg-primary-50"
         >
           <span aria-hidden="true">＋</span>
           <span className="sidebar-label">New project</span>
@@ -117,7 +117,7 @@ export default function Sidebar({ search, onNewProject, onNewCategory, onNavigat
         <button
           type="button"
           onClick={onNewCategory}
-          className="mt-1 flex w-full items-center gap-2 rounded-md px-2 py-1.5 text-sm text-indigo-600 hover:bg-indigo-50"
+          className="mt-1 flex w-full items-center gap-2 rounded-md px-2 py-1.5 text-sm text-primary-600 hover:bg-primary-50"
         >
           <span aria-hidden="true">＋</span>
           <span className="sidebar-label">New category</span>

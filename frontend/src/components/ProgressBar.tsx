@@ -22,7 +22,7 @@ export default function ProgressBar({ progress, compact = false, className = '' 
         className="h-2 w-24 shrink-0 overflow-hidden rounded-full bg-gray-200"
       >
         <div
-          className={`h-full rounded-full ${complete ? 'bg-green-500' : 'bg-indigo-500'}`}
+          className={`h-full rounded-full ${complete ? 'bg-green-500' : 'bg-primary-500'}`}
           style={{ width: `${progress.percent}%` }}
         />
       </div>

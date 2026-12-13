@@ -37,7 +37,7 @@ export default function AppLayout() {
         >
           ☰
         </button>
-        <span className="flex items-center gap-2 text-lg font-semibold text-indigo-600">
+        <span className="flex items-center gap-2 text-lg font-semibold text-primary-600">
           <img src="/favicon.svg" alt="" className="h-7 w-7" />
           MyTrack
         </span>
@@ -47,7 +47,7 @@ export default function AppLayout() {
           placeholder="Search projects"
           value={search}
           onChange={(event) => setSearch(event.target.value)}
-          className="w-36 rounded-md border border-gray-300 px-3 py-1 text-sm focus:border-indigo-500 focus:outline-none sm:ml-6 sm:w-56"
+          className="w-36 rounded-md border border-gray-300 px-3 py-1 text-sm focus:border-primary-500 focus:outline-none sm:ml-6 sm:w-56"
         />
         {/* ml-auto pins theme + avatar to the far right (the search keeps its place by the logo). */}
         <div className="ml-auto flex items-center gap-3">
@@ -120,7 +120,7 @@ function ProfileMenu() {
         aria-haspopup="menu"
         aria-expanded={open}
         onClick={() => setOpen((value) => !value)}
-        className="flex h-8 w-8 items-center justify-center rounded-full bg-indigo-100 text-sm font-semibold text-indigo-700"
+        className="flex h-8 w-8 items-center justify-center rounded-full bg-primary-100 text-sm font-semibold text-primary-700"
         title={me.data?.email}
       >
         {me.data?.email.charAt(0).toUpperCase() ?? '?'}

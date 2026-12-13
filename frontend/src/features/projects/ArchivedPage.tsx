@@ -34,7 +34,7 @@ export default function ArchivedPage() {
               <ColorDot color={project.color} />
               <Link
                 to={`/projects/${project.id}`}
-                className="min-w-0 flex-1 truncate font-medium hover:text-indigo-700"
+                className="min-w-0 flex-1 truncate font-medium hover:text-primary-700"
               >
                 {project.name}
               </Link>

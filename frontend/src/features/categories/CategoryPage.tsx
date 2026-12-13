@@ -127,7 +127,7 @@ export default function CategoryPage() {
         />
       )}
       {taskId && <TaskPanel taskId={taskId} tree={workspace} onClose={() => setTask(null)} />}
-      <Link to="/" className="mt-6 inline-block text-sm text-indigo-600 hover:underline">
+      <Link to="/" className="mt-6 inline-block text-sm text-primary-600 hover:underline">
         ← Dashboard
       </Link>
     </div>

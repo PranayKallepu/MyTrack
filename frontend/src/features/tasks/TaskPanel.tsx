@@ -83,7 +83,7 @@ function PanelHeader({ breadcrumb, onClose }: { breadcrumb: string; onClose: () 
 }
 
 const inputClass =
-  'mt-1 block w-full rounded-md border border-gray-300 px-3 py-2 text-sm focus:border-indigo-500 focus:outline-none'
+  'mt-1 block w-full rounded-md border border-gray-300 px-3 py-2 text-sm focus:border-primary-500 focus:outline-none'
 
 function TaskForm({ task, tree, onClose }: { task: Task; tree: ProjectTree; onClose: () => void }) {
   const update = useUpdateTask(tree.id)
@@ -124,7 +124,7 @@ function TaskForm({ task, tree, onClose }: { task: Task; tree: ProjectTree; onCl
             else title.change(next)
           }}
           onKeyDown={(event) => event.key === 'Enter' && event.currentTarget.blur()}
-          className="w-full rounded-md border border-transparent px-1 py-1 text-xl font-semibold text-gray-900 hover:border-gray-200 focus:border-indigo-500 focus:outline-none"
+          className="w-full rounded-md border border-transparent px-1 py-1 text-xl font-semibold text-gray-900 hover:border-gray-200 focus:border-primary-500 focus:outline-none"
         />
         <div className="h-4 px-1">
           {titleBlank ? (
@@ -221,7 +221,7 @@ function TaskForm({ task, tree, onClose }: { task: Task; tree: ProjectTree; onCl
                   type="button"
                   aria-pressed={notesMode === mode}
                   onClick={() => setNotesMode(mode)}
-                  className={`px-2 py-0.5 capitalize ${notesMode === mode ? 'bg-indigo-600 text-white' : 'text-gray-600'}`}
+                  className={`px-2 py-0.5 capitalize ${notesMode === mode ? 'bg-primary-600 text-white' : 'text-gray-600'}`}
                 >
                   {mode}
                 </button>

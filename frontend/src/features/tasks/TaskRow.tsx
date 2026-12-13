@@ -38,7 +38,7 @@ export default function TaskRow({ task, onOpen, onChange, handle }: Props) {
       <button
         type="button"
         onClick={() => onOpen(task.id)}
-        className={`min-w-0 flex-1 truncate text-left text-sm hover:text-indigo-700 ${done ? 'text-gray-400 line-through' : 'text-gray-900'}`}
+        className={`min-w-0 flex-1 truncate text-left text-sm hover:text-primary-700 ${done ? 'text-gray-400 line-through' : 'text-gray-900'}`}
       >
         {task.title}
       </button>

@@ -75,7 +75,7 @@ export default function InlineEdit({
             setError(null)
           }
         }}
-        className={`rounded border border-indigo-400 px-1 focus:outline-none ${className}`}
+        className={`rounded border border-primary-400 px-1 focus:outline-none ${className}`}
       />
       {error && <span className="text-xs font-normal text-red-600">{error}</span>}
     </span>

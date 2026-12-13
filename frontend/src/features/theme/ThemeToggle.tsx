@@ -14,7 +14,7 @@ export default function ThemeToggle() {
       aria-label="Theme"
       value={preference}
       onChange={(event) => setPreference(event.target.value as ThemePreference)}
-      className="rounded-md border border-gray-300 bg-white px-2 py-1 text-sm text-gray-700 focus:border-indigo-500 focus:outline-none"
+      className="rounded-md border border-gray-300 bg-white px-2 py-1 text-sm text-gray-700 focus:border-primary-500 focus:outline-none"
     >
       {OPTIONS.map((option) => (
         <option key={option.value} value={option.value}>

@@ -47,7 +47,7 @@ export default function DashboardPage() {
             <Link
               key={project.id}
               to={`/projects/${project.id}`}
-              className="block rounded-lg border border-gray-200 bg-white p-4 hover:border-indigo-300 hover:shadow-sm"
+              className="block rounded-lg border border-gray-200 bg-white p-4 hover:border-primary-300 hover:shadow-sm"
             >
               <div className="flex items-center gap-2">
                 <ColorDot color={project.color} />
@@ -71,7 +71,7 @@ export default function DashboardPage() {
             No standalone categories yet.{' '}
             <button
               type="button"
-              className="text-indigo-600 hover:underline"
+              className="text-primary-600 hover:underline"
               onClick={openNewCategory}
             >
               + New category
@@ -83,7 +83,7 @@ export default function DashboardPage() {
               <Link
                 key={category.id}
                 to={`/categories/${category.id}`}
-                className="block rounded-lg border border-dashed border-gray-400 bg-gray-50 p-4 hover:border-indigo-300 hover:shadow-sm"
+                className="block rounded-lg border border-dashed border-gray-400 bg-gray-50 p-4 hover:border-primary-300 hover:shadow-sm"
               >
                 <div className="flex items-center gap-2">
                   <span className="rounded bg-gray-200 px-1.5 py-0.5 text-[10px] font-semibold tracking-wide text-gray-600 uppercase">

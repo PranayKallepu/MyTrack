@@ -195,7 +195,7 @@ Saving is automatic: each field saves about 600 ms after you stop typing, and a 
 - `md` (768px to 1023px): sidebar collapses to icons, Task panel takes 60% of width.
 - Below `md` (phones): sidebar becomes a menu button, category tabs scroll sideways, Task panel opens full screen.
 
-**Visual basics**: Tailwind's default palette, one accent colour (indigo), green for Done, amber for due soon, red for overdue and errors. Light and dark themes (issue #1): a Light / Dark / System selector in the top bar, default System, saved in the browser; status colours keep their meaning in both themes.
+**Visual basics**: Tailwind's default palette, one accent colour (`primary`, the MyTrack logo blue: `primary-500` = `#178DD9`, buttons and links use `primary-600` = `#0170B0` so white text passes WCAG AA; the full scale lives in `frontend/src/index.css`), green for Done, amber for due soon, red for overdue and errors. Light and dark themes (issue #1): a Light / Dark / System selector in the top bar, default System, saved in the browser; status colours keep their meaning in both themes.
 
 ## As built (version 1)
 

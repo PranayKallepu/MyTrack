@@ -38,7 +38,7 @@ function NotFound() {
   return (
     <div className="rounded-lg border border-gray-200 bg-white p-6 text-center">
       <p>This page does not exist.</p>
-      <Link to="/" className="mt-2 inline-block text-sm text-indigo-600 hover:underline">
+      <Link to="/" className="mt-2 inline-block text-sm text-primary-600 hover:underline">
         Back to Dashboard
       </Link>
     </div>

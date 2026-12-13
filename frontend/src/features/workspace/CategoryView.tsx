@@ -122,7 +122,7 @@ export default function CategoryView(props: Props) {
             <button
               type="button"
               onClick={() => setDialog({ kind: 'newSection', phase })}
-              className="mt-2 rounded px-2 py-1 text-sm text-indigo-600 hover:bg-indigo-50"
+              className="mt-2 rounded px-2 py-1 text-sm text-primary-600 hover:bg-primary-50"
             >
               + Phase
             </button>
@@ -132,7 +132,7 @@ export default function CategoryView(props: Props) {
       <button
         type="button"
         onClick={() => setDialog({ kind: 'newPhase' })}
-        className="mt-3 rounded px-2 py-1 text-sm text-indigo-600 hover:bg-indigo-50"
+        className="mt-3 rounded px-2 py-1 text-sm text-primary-600 hover:bg-primary-50"
       >
         + Section
       </button>

@@ -12,7 +12,7 @@ export default function ErrorState({ error, what }: { error: unknown; what: stri
       </p>
       <Link
         to="/"
-        className="mt-3 inline-block text-sm font-medium text-indigo-600 hover:underline"
+        className="mt-3 inline-block text-sm font-medium text-primary-600 hover:underline"
       >
         Back to Dashboard
       </Link>

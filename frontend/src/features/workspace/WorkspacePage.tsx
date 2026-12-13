@@ -98,7 +98,7 @@ export default function WorkspacePage() {
                 onClick={() => setParam('category', c.id)}
                 className={`rounded-md px-3 py-1.5 text-sm whitespace-nowrap ${
                   c.id === category?.id
-                    ? 'bg-indigo-600 font-medium text-white'
+                    ? 'bg-primary-600 font-medium text-white'
                     : 'bg-white text-gray-700 hover:bg-gray-100'
                 }`}
               >
@@ -110,7 +110,7 @@ export default function WorkspacePage() {
         <button
           type="button"
           onClick={() => setNewCategory(true)}
-          className="rounded-md px-3 py-1.5 text-sm whitespace-nowrap text-indigo-600 hover:bg-indigo-50"
+          className="rounded-md px-3 py-1.5 text-sm whitespace-nowrap text-primary-600 hover:bg-primary-50"
         >
           + Category
         </button>

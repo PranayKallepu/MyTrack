@@ -31,7 +31,7 @@ export default function ProjectSettingsPage() {
   return (
     <div className="mx-auto max-w-2xl space-y-8">
       <div>
-        <Link to={`/projects/${projectId}`} className="text-sm text-indigo-600 hover:underline">
+        <Link to={`/projects/${projectId}`} className="text-sm text-primary-600 hover:underline">
           ← Back to workspace
         </Link>
         <h1 className="mt-1 text-2xl font-semibold">Project settings</h1>
@@ -71,7 +71,7 @@ function ProjectFields(props: {
     update.mutateAsync({ id: props.id, color: value }),
   )
   const field =
-    'mt-1 block w-full rounded-md border border-gray-300 px-3 py-2 text-sm focus:border-indigo-500 focus:outline-none'
+    'mt-1 block w-full rounded-md border border-gray-300 px-3 py-2 text-sm focus:border-primary-500 focus:outline-none'
 
   return (
     <section className="space-y-4 rounded-lg border border-gray-200 bg-white p-4">
