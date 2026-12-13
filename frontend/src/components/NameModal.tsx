@@ -10,7 +10,7 @@ interface Props {
   onClose: () => void
 }
 
-/** The one-field form for new categories, phases and sections. */
+/** The one-field form for new categories, sections and phases. */
 export default function NameModal({ title, maxLength, onSubmit, onClose }: Props) {
   const [name, setName] = useState('')
   const [busy, setBusy] = useState(false)

@@ -6,7 +6,7 @@ interface Action {
   danger?: boolean
 }
 
-/** The "..." menu on phase and section headers (Rename, Add, Delete). */
+/** The "..." menu on section and phase headers (Rename, Add, Delete). */
 export default function ActionsMenu({ label, actions }: { label: string; actions: Action[] }) {
   const [open, setOpen] = useState(false)
   const ref = useRef<HTMLDivElement>(null)

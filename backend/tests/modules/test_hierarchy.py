@@ -153,3 +153,11 @@ def test_delete_phase_cascades_to_sections_and_tasks(auth_client: TestClient) ->
     task = ok(auth_client.post(f"{API}/sections/{section['id']}/tasks", json={"title": "t"}), 201)
     ok(auth_client.delete(f"{API}/phases/{phase['id']}"), 204)
     assert error_code(auth_client.get(f"{API}/tasks/{task['id']}"), 404) == "not_found"
+
+
+def test_not_found_messages_use_ui_terms(auth_client: TestClient) -> None:
+    """The UI swaps the words: code `phase` is shown as "Section", code `section` as "Phase"."""
+    phase = auth_client.delete(f"{API}/phases/{MISSING_ID}")
+    section = auth_client.delete(f"{API}/sections/{MISSING_ID}")
+    assert phase.json()["error"]["message"] == "This section no longer exists."
+    assert section.json()["error"]["message"] == "This phase no longer exists."

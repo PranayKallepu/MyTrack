@@ -121,6 +121,8 @@ Why split service and repository? The service can be unit-tested with a fake rep
 
 ## Progress calculation rules
 
+> Terminology: this section and documents 3 and 4 use the code names. In the UI, code `phase` is shown as **Section** and code `section` is shown as **Phase** (see the glossary in document 1).
+
 Progress at every level is done tasks divided by all tasks under that level, calculated on the server by the `progress` module. The frontend never calculates it, so the numbers are always the same everywhere.
 
 1. **Task:** 0% unless status is Done, then 100%. In progress and Blocked count as 0% (decision D10).

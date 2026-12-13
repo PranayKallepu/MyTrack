@@ -124,7 +124,7 @@ export default function CategoryView(props: Props) {
               onClick={() => setDialog({ kind: 'newSection', phase })}
               className="mt-2 rounded px-2 py-1 text-sm text-indigo-600 hover:bg-indigo-50"
             >
-              + Section
+              + Phase
             </button>
           </PhaseBlock>
         )}
@@ -134,12 +134,12 @@ export default function CategoryView(props: Props) {
         onClick={() => setDialog({ kind: 'newPhase' })}
         className="mt-3 rounded px-2 py-1 text-sm text-indigo-600 hover:bg-indigo-50"
       >
-        + Phase
+        + Section
       </button>
 
       {dialog?.kind === 'newPhase' && (
         <NameModal
-          title={`New phase in ${category.name}`}
+          title={`New section in ${category.name}`}
           maxLength={120}
           onSubmit={(name) => structure.createPhase.mutateAsync({ categoryId: category.id, name })}
           onClose={() => setDialog(null)}
@@ -147,7 +147,7 @@ export default function CategoryView(props: Props) {
       )}
       {dialog?.kind === 'newSection' && (
         <NameModal
-          title={`New section in ${dialog.phase.name}`}
+          title={`New phase in ${dialog.phase.name}`}
           maxLength={120}
           onSubmit={(name) =>
             structure.createSection.mutateAsync({ phaseId: dialog.phase.id, name })
@@ -196,9 +196,9 @@ function PhaseBlock({
     <div className="rounded-lg border border-gray-200 bg-white p-3">
       <BlockHeader
         name={phase.name}
-        kind="phase"
+        kind="section"
         progress={phase.progress}
-        extraAction={{ label: 'Add section', onSelect: onAddSection }}
+        extraAction={{ label: 'Add phase', onSelect: onAddSection }}
         {...props}
         titleClass="font-semibold"
       />
@@ -216,7 +216,7 @@ function SectionBlock({
     <div className="rounded-md bg-gray-50 p-2">
       <BlockHeader
         name={section.name}
-        kind="section"
+        kind="phase"
         progress={section.progress}
         extraAction={{ label: 'Add task', onSelect: onAddTask }}
         {...props}

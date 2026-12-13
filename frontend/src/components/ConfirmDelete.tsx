@@ -5,7 +5,7 @@ import Modal from './Modal'
 
 interface Props {
   title: string
-  /** What will be removed, e.g. "This deletes 2 phases, 5 sections and 34 tasks." */
+  /** What will be removed, e.g. "This deletes 2 sections, 5 phases and 34 tasks." */
   message: string
   onConfirm: () => Promise<unknown>
   onClose: () => void

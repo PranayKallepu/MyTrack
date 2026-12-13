@@ -121,7 +121,7 @@ def move_task(
         )
     if section_id is not None and not section_belongs_to_category(db, section_id, category_id):
         raise InvalidMove(
-            "The section must belong to the target category.",
+            "The phase must belong to the target category.",
             details=[{"field": "section_id", "issue": "not in the target category"}],
         )
 
@@ -147,7 +147,7 @@ def reorder_tasks(
         hierarchy_service.get_section(db, section_id)
         if not section_belongs_to_category(db, section_id, category_id):
             raise InvalidOrder(
-                "The section is not in this category.",
+                "The phase is not in this category.",
                 details=[{"field": "section_id", "issue": "not in the category"}],
             )
     tasks = repository.siblings(db, category_id, section_id)

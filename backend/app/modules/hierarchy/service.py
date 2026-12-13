@@ -14,14 +14,14 @@ from app.modules.hierarchy.models import Phase, Section
 def get_phase(db: Session, phase_id: uuid.UUID) -> Phase:
     phase = repository.get_phase(db, phase_id)
     if phase is None:
-        raise NotFound("This phase no longer exists.")
+        raise NotFound("This section no longer exists.")
     return phase
 
 
 def get_section(db: Session, section_id: uuid.UUID) -> Section:
     section = repository.get_section(db, section_id)
     if section is None:
-        raise NotFound("This section no longer exists.")
+        raise NotFound("This phase no longer exists.")
     return section
 
 

@@ -10,7 +10,7 @@ from app.modules.auth.dependencies import get_current_user
 from app.modules.hierarchy import service
 from app.modules.hierarchy.schemas import NameCreate, NameUpdate, PhaseOut, SectionOut
 
-router = APIRouter(tags=["phases and sections"], dependencies=[Depends(get_current_user)])
+router = APIRouter(tags=["sections and phases"], dependencies=[Depends(get_current_user)])
 Db = Annotated[Session, Depends(get_db)]
 
 

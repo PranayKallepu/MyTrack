@@ -7,7 +7,7 @@ Dec 6, 2026 · @Pranay
 MyTrack has 5 screens and one slide-over panel, all inside one shared layout. The design assumes the recommendations in document 1 (Requirements Review); comment where your answer differs.
 
 1. **One place to work.** Most time is spent in the Project workspace, so the hierarchy, progress and task details are visible together without page jumps.
-2. **Progress is always visible.** Every project, category, phase and section shows a progress bar and a "done / total" count next to its name.
+2. **Progress is always visible.** Every project, category, section and phase shows a progress bar and a "done / total" count next to its name.
 3. **Edit in place.** Renaming, ticking a task done and changing status happen inline. Bigger edits open the Task panel.
 4. **Nothing is lost by accident.** Deletes ask for confirmation and show how many tasks will be removed.
 5. **Keyboard friendly.** `N` adds a task, `Enter` saves, `Esc` closes the panel.
@@ -39,18 +39,18 @@ Every screen uses the same frame, which in React is one `AppLayout` component wr
 | --- | --- | --- | --- | --- |
 | S1 | Login | `/login` | Password form | Sign in |
 | S2 | Dashboard | `/` | All active projects as cards with progress; overdue and due-in-7-days task lists | Open project, create project, open a task |
-| S3 | Project workspace | `/projects/:projectId` | Category tabs, the selected category's phases, sections and tasks, progress at every level | Everything about categories, phases, sections and tasks |
+| S3 | Project workspace | `/projects/:projectId` | Category tabs, the selected category's sections, phases and tasks, progress at every level | Everything about categories, sections, phases and tasks |
 | S4 | Task panel | `/projects/:projectId?task=:taskId` | Slide-over on the right of S3 with all task fields | Edit fields, write notes, move, delete |
 | S5 | Project settings | `/projects/:projectId/settings` | Name, description, colour; category list with drag handles | Rename project, manage and reorder categories, archive, delete |
 | S6 | Archived projects | `/archived` | Archived projects list | Restore, delete permanently |
 
-Modals used across screens: **New project**, **New category / phase / section** (one small name form), and **Confirm delete** (shows what will be removed, for example "This deletes 2 phases, 5 sections and 34 tasks").
+Modals used across screens: **New project**, **New category / section / phase** (one small name form), and **Confirm delete** (shows what will be removed, for example "This deletes 2 sections, 5 phases and 34 tasks").
 
 The Task panel has its own URL query parameter so a browser refresh or a bookmark reopens the same task, the same way a modal route works in Next.js.
 
 ## Project workspace (S3)
 
-This is the main screen. Categories are tabs across the top; the selected category shows its direct tasks first, then its phases as collapsible blocks with sections inside.
+This is the main screen. Categories are tabs across the top; the selected category shows its direct tasks first, then its sections as collapsible blocks with phases inside.
 
 ```
 +--------------------------------------------------------------------------+
@@ -65,16 +65,16 @@ This is the main screen. Categories are tabs across the top; the selected catego
 |  [x] Set up Flutter SDK            Done        High    Dec 02            |
 |  [ ] Read project README           In progress Medium  Dec 08            |
 |                                                                          |
-| v Phase 1: Fundamentals                   [########--] 80%   8 / 10      |
+| v Section 1: Fundamentals                 [########--] 80%   8 / 10      |
 |    v Dart basics                          [##########] 100%  4 / 4       |
 |        [x] Variables and types     Done        Low     Nov 28            |
 |        [x] Async and Future        Done        High    Nov 30            |
 |        ...                                                               |
 |    > Flutter widgets                      [######----] 67%   4 / 6       |
-|    [+ Section]                                                           |
+|    [+ Phase]                                                             |
 |                                                                          |
-| > Phase 2: VoIP concepts                  [##--------] 20%   2 / 10      |
-| [+ Phase]                                                                |
+| > Section 2: VoIP concepts                [##--------] 20%   2 / 10      |
+| [+ Section]                                                              |
 +--------------------------------------------------------------------------+
 ```
 
@@ -84,8 +84,8 @@ This is the main screen. Categories are tabs across the top; the selected catego
 - **Task title** click opens the Task panel (S4).
 - **Status and priority** are small dropdown chips you can change without opening the panel.
 - **Due date** turns red when overdue and amber when due within 2 days.
-- **Phase and section headers** collapse or expand with the arrow; each has a `...` menu for Rename, Add, Delete.
-- **Drag handles** (shown on hover) reorder tasks, sections, phases and category tabs.
+- **Section and phase headers** collapse or expand with the arrow; each has a `...` menu for Rename, Add, Delete.
+- **Drag handles** (shown on hover) reorder tasks, phases, sections and category tabs.
 
 **Filters** above the list (one row): Status, Priority, "Hide done". Filters only hide rows; progress numbers always count every task, so the numbers do not jump around while you filter.
 
@@ -95,7 +95,7 @@ The panel slides in from the right over the workspace, 480px wide, so you can st
 
 ```
 +--------------------------------------------+
-| Learning > Phase 1 > Dart basics     [x]   |  <- breadcrumb = location
+| Learning > Section 1 > Dart basics   [x]   |  <- breadcrumb = location
 |                                            |
 | Async and Future                           |  <- title, click to edit
 |                                            |
@@ -132,7 +132,7 @@ The panel slides in from the right over the workspace, 480px wide, so you can st
 
 Saving is automatic: each field saves about 600 ms after you stop typing, and a small "Saved" label confirms it. This avoids a Save button you can forget to press.
 
-**Other forms** are deliberately tiny: New project asks for name (required), description and colour; New category, phase or section asks only for a name.
+**Other forms** are deliberately tiny: New project asks for name (required), description and colour; New category, section or phase asks only for a name.
 
 ## Key user flows
 
@@ -144,15 +144,15 @@ Saving is automatic: each field saves about 600 ms after you stop typing, and a 
 
 **F2. Build a learning plan**
 
-1. Open the Learning tab and click **+ Phase**, name it "Phase 1: Fundamentals".
-2. Inside the phase click **+ Section**, name it "Dart basics".
-3. Inside the section press `N` or click **+ Task**, type the title, press `Enter`. The cursor stays in a fresh row so you can add the next task straight away.
+1. Open the Learning tab and click **+ Section**, name it "Section 1: Fundamentals".
+2. Inside the section click **+ Phase**, name it "Dart basics".
+3. Inside the phase press `N` or click **+ Task**, type the title, press `Enter`. The cursor stays in a fresh row so you can add the next task straight away.
 
 **F3. Work on a task**
 
 1. Click the task title; the Task panel opens.
 2. Change status to In progress, write notes, set a due date.
-3. When finished, tick the checkbox. The section, phase, category and project bars update together.
+3. When finished, tick the checkbox. The phase, section, category and project bars update together.
 
 **F4. Manage categories**
 
@@ -171,7 +171,7 @@ Saving is automatic: each field saves about 600 ms after you stop typing, and a 
 | State | What the user sees |
 | --- | --- |
 | Empty project list | Illustration-free card: "No projects yet" + **Create your first project** button |
-| Empty category, phase or section | One grey line, "No tasks yet. Press N to add one." Progress shows "0 / 0" and an empty bar, not 0% red |
+| Empty category, section or phase | One grey line, "No tasks yet. Press N to add one." Progress shows "0 / 0" and an empty bar, not 0% red |
 | Loading | Grey skeleton rows in the shape of the list, never a full-page spinner |
 | Save failed | The field keeps your text, a red "Not saved, retry" label appears beside it |
 | Server down | A banner at the top: "Can't reach the server. Changes will not be saved." |
@@ -192,7 +192,7 @@ Details settled while building the screens; the design above is unchanged.
 - **Search** in the top bar filters the sidebar's project list by name. There is no search API in version 1.
 - **Settings** in the sidebar appears while a project is open and leads to that project's settings (S5); there is no app-wide settings screen.
 - The selected category tab is kept in the URL (`/projects/:projectId?category=:categoryId`), next to `?task=`, so refresh and Dashboard links land on the right tab.
-- **`N`** opens the add row of the selected category's own task list. Inside a section, use its **+ Task** button (or "Add task" in the `...` menu); after that, `Enter` keeps adding there.
-- Phase and section names are renamed by clicking them, or through **Rename** in the `...` menu; categories are renamed in S5.
-- Drag handles sit on the left of tasks, sections, phases, category tabs, S5 category rows and sidebar projects. They also work from the keyboard: focus the handle, press Space, use the arrow keys, then Space again. Dragging is turned off while list filters or the sidebar search are active, because hidden rows would make the new position unclear.
-- Moving a task to another category or section is done with **Move to…** in the Task panel.
+- **`N`** opens the add row of the selected category's own task list. Inside a phase, use its **+ Task** button (or "Add task" in the `...` menu); after that, `Enter` keeps adding there.
+- Section and phase names are renamed by clicking them, or through **Rename** in the `...` menu; categories are renamed in S5.
+- Drag handles sit on the left of tasks, phases, sections, category tabs, S5 category rows and sidebar projects. They also work from the keyboard: focus the handle, press Space, use the arrow keys, then Space again. Dragging is turned off while list filters or the sidebar search are active, because hidden rows would make the new position unclear.
+- Moving a task to another category or phase is done with **Move to…** in the Task panel.

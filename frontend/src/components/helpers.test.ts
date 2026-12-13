@@ -23,7 +23,7 @@ describe('dueState', () => {
 describe('describeCounts', () => {
   it('lists only non-zero parts', () => {
     expect(describeCounts({ phases: 2, sections: 5, tasks: 34 })).toBe(
-      '2 phases, 5 sections and 34 tasks',
+      '2 sections, 5 phases and 34 tasks',
     )
     expect(describeCounts({ tasks: 1 })).toBe('1 task')
     expect(describeCounts({ tasks: 0 })).toBe('nothing else')
