@@ -22,6 +22,14 @@ class CategoryUpdate(PatchModel):
     name: Name80 | None = None
 
 
+class CategoryMove(BaseModel):
+    """project_id null moves the category out of its project (document 4)."""
+
+    model_config = ConfigDict(extra="forbid")
+
+    project_id: uuid.UUID | None
+
+
 class CategoryBrief(BaseModel):
     model_config = ConfigDict(from_attributes=True)
 
@@ -31,7 +39,7 @@ class CategoryBrief(BaseModel):
 
 
 class CategoryOut(CategoryBrief):
-    project_id: uuid.UUID
+    project_id: uuid.UUID | None
     created_at: datetime
     updated_at: datetime
 
@@ -47,3 +55,7 @@ class CategoryNode(BaseModel):
     progress: Progress
     tasks: list[TaskSummary]
     phases: list[PhaseNode]
+
+
+class CategoryTree(CategoryNode):
+    project_id: uuid.UUID | None

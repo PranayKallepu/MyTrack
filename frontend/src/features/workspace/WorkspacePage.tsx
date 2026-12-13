@@ -1,8 +1,6 @@
 import { useCallback, useEffect, useState } from 'react'
 import { Link, useParams, useSearchParams } from 'react-router'
-import Dropdown from '../../components/Dropdown'
 import ErrorState from '../../components/ErrorState'
-import { PRIORITIES, PRIORITY_LABELS, STATUSES, STATUS_LABELS } from '../../components/labels'
 import NameModal from '../../components/NameModal'
 import ProgressBar from '../../components/ProgressBar'
 import Skeleton from '../../components/Skeleton'
@@ -10,22 +8,10 @@ import SortableList, { DragHandle } from '../../components/SortableList'
 import { NO_FILTERS, type TaskFilters } from '../tasks/filters'
 import TaskPanel from '../tasks/TaskPanel'
 import CategoryView from './CategoryView'
+import FilterBar from './FilterBar'
+import { isTyping } from './isTyping'
 import { parentKey } from './parentKey'
 import { useReorder, useStructureMutations, useTree } from './useWorkspace'
-
-/** True when a key press is meant for a form field or an open dialog, not a shortcut. */
-function isTyping(event: KeyboardEvent) {
-  const target = event.target as HTMLElement | null
-  if (!target) return false
-  const tag = target.tagName
-  return (
-    tag === 'INPUT' ||
-    tag === 'TEXTAREA' ||
-    tag === 'SELECT' ||
-    target.isContentEditable ||
-    document.querySelector('[role="dialog"]') !== null
-  )
-}
 
 /** S3: category tabs, the selected category's tasks, phases and sections. */
 export default function WorkspacePage() {
@@ -158,49 +144,6 @@ export default function WorkspacePage() {
         />
       )}
       {taskId && <TaskPanel taskId={taskId} tree={project} onClose={closePanel} />}
-    </div>
-  )
-}
-
-function FilterBar({
-  filters,
-  onChange,
-}: {
-  filters: TaskFilters
-  onChange: (filters: TaskFilters) => void
-}) {
-  return (
-    <div className="mb-4 flex flex-wrap items-center gap-3 text-sm text-gray-600">
-      <span>Filter:</span>
-      <Dropdown
-        label="Filter by status"
-        value={filters.status}
-        onChange={(status) => onChange({ ...filters, status })}
-        options={[
-          { value: 'all', label: 'Any status' },
-          ...STATUSES.map((s) => ({ value: s, label: STATUS_LABELS[s] })),
-        ]}
-        className="bg-white ring-1 ring-gray-300"
-      />
-      <Dropdown
-        label="Filter by priority"
-        value={filters.priority}
-        onChange={(priority) => onChange({ ...filters, priority })}
-        options={[
-          { value: 'all', label: 'Any priority' },
-          ...PRIORITIES.map((p) => ({ value: p, label: PRIORITY_LABELS[p] })),
-        ]}
-        className="bg-white ring-1 ring-gray-300"
-      />
-      <label className="flex items-center gap-1.5">
-        <input
-          type="checkbox"
-          checked={filters.hideDone}
-          onChange={(event) => onChange({ ...filters, hideDone: event.target.checked })}
-          className="rounded border-gray-300"
-        />
-        Hide done
-      </label>
     </div>
   )
 }

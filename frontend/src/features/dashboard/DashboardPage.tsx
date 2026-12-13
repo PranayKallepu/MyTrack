@@ -14,20 +14,24 @@ import { ColorDot } from '../projects/ColorPicker'
 
 /** S2 and flow F5: project cards, then overdue and due-in-7-days lists. */
 export default function DashboardPage() {
-  const { openNewProject } = useOutletContext<LayoutContext>()
+  const { openNewProject, openNewCategory } = useOutletContext<LayoutContext>()
   const dashboard = useQuery({ queryKey: queryKeys.dashboard, queryFn: () => api.dashboard(7) })
 
   if (dashboard.isPending) return <Skeleton rows={6} />
   if (dashboard.isError) return <ErrorState error={dashboard.error} what="page" />
-  const { projects, overdue, dueSoon } = dashboard.data
+  // An older backend (during a deploy) may not send standaloneCategories yet.
+  const { projects, standaloneCategories = [], overdue, dueSoon } = dashboard.data
 
   return (
     <div className="mx-auto max-w-5xl space-y-8">
       <div className="flex items-center justify-between">
         <h1 className="text-2xl font-semibold">Dashboard</h1>
-        <Button variant="primary" onClick={openNewProject}>
-          + New project
-        </Button>
+        <div className="flex gap-2">
+          <Button onClick={openNewCategory}>+ New category</Button>
+          <Button variant="primary" onClick={openNewProject}>
+            + New project
+          </Button>
+        </div>
       </div>
 
       {projects.length === 0 ? (
@@ -57,6 +61,42 @@ export default function DashboardPage() {
           ))}
         </div>
       )}
+
+      <section aria-label="Standalone categories">
+        <h2 className="mb-2 text-sm font-semibold tracking-wide text-gray-500 uppercase">
+          Standalone categories
+        </h2>
+        {standaloneCategories.length === 0 ? (
+          <p className="rounded-lg border border-dashed border-gray-300 p-4 text-sm text-gray-500">
+            No standalone categories yet.{' '}
+            <button
+              type="button"
+              className="text-indigo-600 hover:underline"
+              onClick={openNewCategory}
+            >
+              + New category
+            </button>
+          </p>
+        ) : (
+          <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
+            {standaloneCategories.map((category) => (
+              <Link
+                key={category.id}
+                to={`/categories/${category.id}`}
+                className="block rounded-lg border border-dashed border-gray-400 bg-gray-50 p-4 hover:border-indigo-300 hover:shadow-sm"
+              >
+                <div className="flex items-center gap-2">
+                  <span className="rounded bg-gray-200 px-1.5 py-0.5 text-[10px] font-semibold tracking-wide text-gray-600 uppercase">
+                    Category
+                  </span>
+                  <h3 className="truncate font-medium">{category.name}</h3>
+                </div>
+                <ProgressBar progress={category.progress} className="mt-3" />
+              </Link>
+            ))}
+          </div>
+        )}
+      </section>
 
       <TaskSection title="Overdue" tasks={overdue} empty="Nothing overdue." tone="red" />
       <TaskSection
@@ -93,15 +133,19 @@ function TaskSection({
             {tasks.map((task) => (
               <li key={task.id}>
                 <Link
-                  to={`/projects/${task.projectId}?category=${task.categoryId}&task=${task.id}`}
+                  to={
+                    task.projectId
+                      ? `/projects/${task.projectId}?category=${task.categoryId}&task=${task.id}`
+                      : `/categories/${task.categoryId}?task=${task.id}`
+                  }
                   className="flex flex-wrap items-center gap-x-3 gap-y-1 px-4 py-2 hover:bg-gray-50"
                 >
                   <span className="min-w-0 flex-1 truncate text-sm text-gray-900">
                     {task.title}
                   </span>
                   <span className="flex items-center gap-1.5 text-xs text-gray-500">
-                    <ColorDot color={task.projectColor} />
-                    {task.projectName} › {task.categoryName}
+                    {task.projectId ? <ColorDot color={task.projectColor} /> : null}
+                    {task.projectId ? task.projectName : 'Standalone'} › {task.categoryName}
                   </span>
                   <span className="text-xs text-gray-500">
                     {STATUS_LABELS[task.status]} · {PRIORITY_LABELS[task.priority]}

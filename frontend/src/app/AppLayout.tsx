@@ -1,7 +1,9 @@
 import { useState } from 'react'
 import { Suspense } from 'react'
-import { Outlet } from 'react-router'
+import { Outlet, useNavigate } from 'react-router'
 import Skeleton from '../components/Skeleton'
+import NameModal from '../components/NameModal'
+import { useCreateStandalone } from '../features/categories/useStandaloneCategories'
 import NewProjectModal from '../features/projects/NewProjectModal'
 import { useLogout, useMe } from '../features/auth/useAuth'
 import ThemeToggle from '../features/theme/ThemeToggle'
@@ -13,6 +15,9 @@ export default function AppLayout() {
   const [search, setSearch] = useState('')
   const [menuOpen, setMenuOpen] = useState(false)
   const [newProject, setNewProject] = useState(false)
+  const [newCategory, setNewCategory] = useState(false)
+  const createCategory = useCreateStandalone()
+  const navigate = useNavigate()
   const unreachable = useServerUnreachable()
 
   return (
@@ -56,6 +61,7 @@ export default function AppLayout() {
           <Sidebar
             search={search}
             onNewProject={() => setNewProject(true)}
+            onNewCategory={() => setNewCategory(true)}
             onNavigate={() => setMenuOpen(false)}
           />
         </aside>
@@ -69,18 +75,35 @@ export default function AppLayout() {
         <main className="min-w-0 flex-1 overflow-y-auto p-4 sm:p-6">
           <Suspense fallback={<Skeleton rows={6} />}>
             <Outlet
-              context={{ openNewProject: () => setNewProject(true) } satisfies LayoutContext}
+              context={
+                {
+                  openNewProject: () => setNewProject(true),
+                  openNewCategory: () => setNewCategory(true),
+                } satisfies LayoutContext
+              }
             />
           </Suspense>
         </main>
       </div>
       {newProject && <NewProjectModal onClose={() => setNewProject(false)} />}
+      {newCategory && (
+        <NameModal
+          title="New category"
+          maxLength={80}
+          onSubmit={async (name) => {
+            const created = await createCategory.mutateAsync(name)
+            navigate(`/categories/${created.id}`)
+          }}
+          onClose={() => setNewCategory(false)}
+        />
+      )}
     </div>
   )
 }
 
 export interface LayoutContext {
   openNewProject: () => void
+  openNewCategory: () => void
 }
 
 function ProfileMenu() {

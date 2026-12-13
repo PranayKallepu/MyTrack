@@ -22,7 +22,7 @@ Think of DB2 like a React component that receives both `categoryId` and an optio
 
 > **Diagram:** MyTrack tables · 6 tables, 5 relationships. The interactive diagram is only in the [online version of this document](https://claude.ai/artifact/TBgeL7JqwNAHJGYSF4n8oy).
 
-Read it top to bottom: a project has categories, a category may have phases, a phase may have sections. Tasks always point to a category and optionally to a section.
+Read it top to bottom: a project has categories (from v1.2 a category may also have no project), a category may have phases, a phase may have sections. Tasks always point to a category and optionally to a section.
 
 ## Tables and columns
 
@@ -51,8 +51,8 @@ Only one row is expected (D12). Projects do not reference users, because the app
 
 | Column | Type | Null | Notes |
 | --- | --- | --- | --- |
-| project\_id | UUID | No | FK to projects |
-| name | VARCHAR(80) | No | Unique within one project |
+| project\_id | UUID | Yes | FK to projects; null means a standalone category (v1.2) |
+| name | VARCHAR(80) | No | Unique within one project, or among standalone categories when `project_id` is null |
 | position | INTEGER | No | Tab order |
 
 ### phases
@@ -96,8 +96,10 @@ CHECK (status IN ('todo', 'in_progress', 'blocked', 'done'))
 CHECK (priority IN ('low', 'medium', 'high'))
 CHECK (length(trim(title)) > 0)
 
--- categories: no duplicate names in one project
-UNIQUE (project_id, name)
+-- categories: no duplicate names in one project (v1.2: two partial unique indexes,
+-- because PostgreSQL treats NULLs as distinct in a plain UNIQUE constraint)
+UNIQUE (project_id, name) WHERE project_id IS NOT NULL
+UNIQUE (name)             WHERE project_id IS NULL
 
 -- projects
 CHECK (status IN ('active', 'archived'))
@@ -109,7 +111,7 @@ CHECK (status IN ('active', 'archived'))
 
 | Child | Parent | On parent delete |
 | --- | --- | --- |
-| categories.project\_id | projects | Cascade |
+| categories.project\_id (nullable) | projects | Cascade |
 | phases.category\_id | categories | Cascade |
 | sections.phase\_id | phases | Cascade |
 | tasks.category\_id | categories | Cascade |
@@ -121,7 +123,8 @@ Cascade means PostgreSQL removes the children automatically, the same as deletin
 
 | Index | Used by |
 | --- | --- |
-| categories (project\_id, position) | Load a project's tabs in order |
+| categories (project\_id, position) | Load a project's tabs in order; also lists standalone categories (`project_id` null) |
+| categories (project\_id, name) WHERE project\_id IS NOT NULL; categories (name) WHERE project\_id IS NULL | Unique names (v1.2) |
 | phases (category\_id, position) | Load a category's phases |
 | sections (phase\_id, position) | Load a phase's sections |
 | tasks (category\_id) | Category progress and lists |
@@ -147,6 +150,7 @@ If a group has no tasks, progress is shown as "0 / 0" with an empty bar, never a
 | Phase | Tasks whose section belongs to the phase |
 | Category | `tasks.category_id = :category_id` (direct tasks and tasks in sections) |
 | Project | Tasks whose category belongs to the project |
+| Standalone category | Same as Category; standalone tasks are in no project total |
 
 One query returns the whole project's progress tree at once, so opening a workspace costs one round trip:
 

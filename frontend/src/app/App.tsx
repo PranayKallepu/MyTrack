@@ -9,8 +9,9 @@ const DashboardPage = lazy(() => import('../features/dashboard/DashboardPage'))
 const WorkspacePage = lazy(() => import('../features/workspace/WorkspacePage'))
 const ProjectSettingsPage = lazy(() => import('../features/projects/ProjectSettingsPage'))
 const ArchivedPage = lazy(() => import('../features/projects/ArchivedPage'))
+const CategoryPage = lazy(() => import('../features/categories/CategoryPage'))
 
-/** Routes for screens S1–S6 (document 2). The Task panel (S4) is `?task=` on the workspace. */
+/** Routes for screens S1–S7 (document 2). The Task panel (S4) is `?task=` on the workspace. */
 export default function App() {
   return (
     <Routes>
@@ -25,6 +26,7 @@ export default function App() {
         <Route index element={<DashboardPage />} />
         <Route path="projects/:projectId" element={<WorkspacePage />} />
         <Route path="projects/:projectId/settings" element={<ProjectSettingsPage />} />
+        <Route path="categories/:categoryId" element={<CategoryPage />} />
         <Route path="archived" element={<ArchivedPage />} />
         <Route path="*" element={<NotFound />} />
       </Route>

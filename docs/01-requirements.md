@@ -37,6 +37,7 @@ These are the requirements from the project instructions, restated with an ID so
 | R12 | Stack | Python + FastAPI REST backend |
 | R13 | Stack | PostgreSQL database |
 | R14 | Architecture | Modular monolith |
+| R15 | Categories | *(version 1.2)* A category can also exist on its own, outside any project (a standalone category). It behaves like a project category, appears on the Dashboard and in the sidebar, and can be moved into a project and back |
 
 The hierarchy the requirements describe is:
 
@@ -49,6 +50,8 @@ Project
             └── Task
 ```
 
+From version 1.2 a **standalone category** can also sit outside any project; everything below it is the same.
+
 ## Glossary
 
 | Term | Meaning | Example |
@@ -58,6 +61,7 @@ Project
 | Section | An optional stage inside a category | "Section 1: Fundamentals" under Learning |
 | Phase | An optional group inside a section | "Dart basics" under Section 1 |
 | Task | A single checklist item with status, priority, dates and notes | "Read Flutter widget docs" |
+| Standalone category | *(v1.2)* A category that belongs to no project; it holds tasks, sections and phases like any category | "Notes", "Reading list" |
 | Container | Any level that holds tasks: category, section or phase |  |
 | Progress | Percentage of finished work at a level, calculated, never typed in | Learning 40% |
 
@@ -98,6 +102,17 @@ Twelve questions are not answered by the requirements. Each has a recommendation
 | --- | --- | --- | --- |
 | D11 | What happens when you delete a category, section or phase that has tasks? | Show a confirmation with the task count, then delete everything below it; projects get an Archive option instead of instant delete | Avoids losing a month of notes by one click |
 | D12 | Does the single user log in? | Yes, one account with a password, because the app will run in a browser and may be hosted online later | Adds an auth module and a users table |
+
+### Standalone categories (version 1.2)
+
+Decided on 2026-12-13.
+
+| ID | Question | Decision | Why it matters |
+| --- | --- | --- | --- |
+| D13 | How are standalone categories stored? | A category's `project_id` becomes optional (null = standalone) | Keeps one category model; sections, phases and tasks need no change |
+| D14 | Do standalone tasks show in Overdue and Due-soon? | Yes, labelled "Standalone › Category" | One daily check-in list |
+| D15 | Can a category move between a project and standalone? | Yes, both directions; the target project must not be archived and must not already have a category with that name | Moving keeps all tasks, sections and phases |
+| D16 | Do standalone categories appear in the sidebar? | Yes, in a "Categories" group below Projects | Quick access like projects |
 
 ### Smaller questions
 

@@ -70,6 +70,16 @@ Create endpoints are nested under their parent (`POST /categories/{id}/phases`),
 | DELETE | /categories/{id} | Delete with everything inside |
 | PUT | /projects/{id}/categories/order | Reorder tabs |
 
+**Standalone categories (version 1.2)** have `project_id: null`:
+
+| Method | Path | Purpose |
+| --- | --- | --- |
+| GET | /categories | Standalone categories with progress, in order |
+| POST | /categories | Add a standalone category (`{ "name" }`) |
+| PUT | /categories/order | Reorder standalone categories |
+| GET | /categories/{id}/tree | One category with its phases, sections, tasks and progress (the `categories[]` item shape of the project tree, plus `project_id`) |
+| POST | /categories/{id}/move | Body `{ "project_id": "..." or null }`: move into a project (appended as the last tab) or out of it |
+
 ### Phases
 
 | Method | Path | Purpose |
@@ -104,7 +114,7 @@ Create endpoints are nested under their parent (`POST /categories/{id}/phases`),
 
 | Method | Path | Purpose |
 | --- | --- | --- |
-| GET | /dashboard?due\_within\_days=7 | Active projects' progress, overdue tasks, tasks due soon |
+| GET | /dashboard?due\_within\_days=7 | Active projects' progress, standalone categories with progress (v1.2), overdue tasks, tasks due soon |
 | GET | /health | Returns `{"status": "ok"}` and checks the database connection; no login needed |
 
 ## Request and response examples
@@ -190,6 +200,8 @@ Tasks in the tree leave out `description` and `notes` to keep the response small
 }
 ```
 
+For a task in a standalone category (v1.2), `progress.project` is `null`.
+
 ### Reorder
 
 `PUT /api/v1/projects/{id}/categories/order`
@@ -237,9 +249,9 @@ Every error uses one shape, so the frontend needs one error handler:
 | `color` | `#` + 6 hex digits | `validation_error` |
 | `description` | 2,000 characters max | `validation_error` |
 | `notes` | 50,000 characters max | `validation_error` |
-| Category name | Unique within the project, ignoring case | `category_name_taken` (409) |
+| Category name | Unique within the project (or among standalone categories), ignoring case | `category_name_taken` (409) |
 | Reorder `ids` | Exactly the IDs of that parent, no extras or missing | `invalid_order` (422) |
-| Move target | Section must belong to the target category, same project | `invalid_move_target` (422) |
+| Move target | Section must belong to the target category, same project (v1.2: or both categories standalone) | `invalid_move_target` (422) |
 | Any `{id}` in the path | Must exist | `not_found` (404) |
 
 **Two documented exceptions to the conventions**
@@ -267,15 +279,19 @@ These fill gaps the contract above left open; none changes an existing rule.
 | PATCH bodies | Unknown fields and `null` for required fields (`name`, `title`, `status`, `priority`) are `422 validation_error`. |
 | Validation `details` | `[{ "field": "title", "issue": "<readable message>" }]` |
 | Tree tasks | `id, category_id, section_id, title, status, priority, due_date, completed_at, position` |
-| `GET /dashboard` | `due_within_days` is 0–365 (default 7). Response below. Only open (not done) tasks of active projects with a due date are listed; `overdue` is before today, `due_soon` is today up to today + N days, both sorted by due date. |
+| Standalone categories (v1.2) | `GET /categories` and `PUT /categories/order` work on categories with `project_id = null`; `ids` must be exactly those. Category objects carry `project_id` (null when standalone). `POST /categories/{id}/move` returns `200` with the category; same-place moves are a no-op. A missing project is `404`; an archived target project is `422 invalid_move_target`; a name already used in the target is `409 category_name_taken`. |
+| `GET /dashboard` | `due_within_days` is 0–365 (default 7). Response below. Only open (not done) tasks of active projects **and of standalone categories** with a due date are listed; `overdue` is before today, `due_soon` is today up to today + N days, both sorted by due date. |
 
 ```json
 {
   "today": "2026-12-06",
   "projects": [ { "id": "8f1c...", "name": "VSP Phone Onboarding", "...": "...", "progress": { "done": 41, "total": 66, "percent": 62 } } ],
+  "standalone_categories": [ { "id": "c9...", "project_id": null, "name": "Notes", "position": 0, "progress": { "done": 3, "total": 10, "percent": 30 } } ],
   "overdue":  [ { "id": "t1...", "title": "Read README", "status": "in_progress", "priority": "medium", "due_date": "2026-12-04",
                   "project_id": "8f1c...", "project_name": "VSP Phone Onboarding", "project_color": "#6366F1",
                   "category_id": "a3...", "category_name": "Learning", "section_id": null } ],
   "due_soon": [ ]
 }
 ```
+
+For a task in a standalone category, `project_id`, `project_name` and `project_color` are `null`.

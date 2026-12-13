@@ -12,6 +12,8 @@ import Skeleton from '../../components/Skeleton'
 import SortableList, { DragHandle } from '../../components/SortableList'
 import SaveLabel from '../tasks/SaveLabel'
 import { useAutosave } from '../tasks/useAutosave'
+import MoveCategoryModal from '../categories/MoveCategoryModal'
+import { useMoveCategory } from '../categories/useStandaloneCategories'
 import { useReorder, useStructureMutations, useTree } from '../workspace/useWorkspace'
 import ColorPicker from './ColorPicker'
 import { useDeleteProject, useProject, useUpdateProject } from './useProjects'
@@ -133,6 +135,8 @@ function CategoryManager({
   const reorder = useReorder(projectId)
   const [adding, setAdding] = useState(false)
   const [deleting, setDeleting] = useState<CategoryNode | null>(null)
+  const [moving, setMoving] = useState<CategoryNode | null>(null)
+  const move = useMoveCategory()
 
   return (
     <section className="rounded-lg border border-gray-200 bg-white p-4">
@@ -157,6 +161,9 @@ function CategoryManager({
               />
             </div>
             <ProgressBar progress={category.progress} />
+            <Button variant="ghost" onClick={() => setMoving(category)}>
+              Move…
+            </Button>
             <Button variant="ghost" className="text-red-600" onClick={() => setDeleting(category)}>
               Delete
             </Button>
@@ -169,6 +176,14 @@ function CategoryManager({
           maxLength={80}
           onSubmit={(name) => structure.createCategory.mutateAsync(name)}
           onClose={() => setAdding(false)}
+        />
+      )}
+      {moving && (
+        <MoveCategoryModal
+          categoryName={moving.name}
+          currentProjectId={projectId}
+          onMove={(target) => move.mutateAsync({ id: moving.id, projectId: target })}
+          onClose={() => setMoving(null)}
         />
       )}
       {deleting && (

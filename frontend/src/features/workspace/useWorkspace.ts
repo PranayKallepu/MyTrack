@@ -1,10 +1,50 @@
 import { useMutation, useQuery, useQueryClient, type QueryClient } from '@tanstack/react-query'
 import { api } from '../../api/endpoints'
 import { queryKeys } from '../../api/queryKeys'
-import type { ProjectTree, TaskFields, TaskParent, TaskSummary } from '../../api/types'
+import type {
+  CategoryNode,
+  CategoryTree,
+  ProjectTree,
+  TaskFields,
+  TaskParent,
+  TaskSummary,
+} from '../../api/types'
 
 export function useTree(projectId: string) {
   return useQuery({ queryKey: queryKeys.tree(projectId), queryFn: () => api.getTree(projectId) })
+}
+
+/** A standalone category shown as a one-category workspace, so the project-tree code
+ * (hooks, task panel, breadcrumbs) works unchanged. Cached under the category's own id,
+ * which cannot clash with a project id. */
+function asWorkspace(tree: CategoryTree): ProjectTree {
+  const node: CategoryNode = {
+    id: tree.id,
+    name: tree.name,
+    position: tree.position,
+    progress: tree.progress,
+    tasks: tree.tasks,
+    phases: tree.phases,
+  }
+  return {
+    id: tree.id,
+    name: tree.name,
+    description: null,
+    color: null,
+    status: 'active',
+    position: tree.position,
+    createdAt: '',
+    updatedAt: '',
+    progress: tree.progress,
+    categories: [node],
+  }
+}
+
+export function useStandaloneTree(categoryId: string) {
+  return useQuery({
+    queryKey: queryKeys.tree(categoryId),
+    queryFn: async () => asWorkspace(await api.getCategoryTree(categoryId)),
+  })
 }
 
 /** After any change, refetch everything that shows server-calculated progress. */
@@ -12,6 +52,7 @@ export function invalidateProgress(client: QueryClient, projectId: string) {
   void client.invalidateQueries({ queryKey: queryKeys.tree(projectId) })
   void client.invalidateQueries({ queryKey: queryKeys.allProjects })
   void client.invalidateQueries({ queryKey: queryKeys.dashboard })
+  void client.invalidateQueries({ queryKey: queryKeys.standalone })
   void client.invalidateQueries({ queryKey: queryKeys.categories(projectId) })
 }
 

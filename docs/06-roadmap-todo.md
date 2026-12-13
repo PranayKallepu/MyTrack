@@ -125,6 +125,21 @@ Phases 1 to 4 build and test the whole API; phases 5 to 7 build the screens on t
 
 **Gate:** you use MyTrack daily for one week with no blocking bug.
 
+### Phase 8: Standalone categories (v1.2)
+
+Approved 2026-12-13 (decisions D13–D16 in document 1). Documents 1 to 5 were updated first.
+
+- [ ] Migration: `categories.project_id` nullable; replace the unique constraint with two partial unique indexes
+- [ ] Categories module: list, create, reorder, tree and move for standalone categories; name rules per scope
+- [ ] Progress: category-rooted counts; `progress.project` null for standalone tasks
+- [ ] Tasks: move rule (same project, or both standalone)
+- [ ] Dashboard API: `standalone_categories`; standalone tasks in Overdue and Due-soon
+- [ ] Frontend: types, API client, query keys, hooks that work for a project or a standalone category
+- [ ] Frontend: Dashboard section and **+ New category**, sidebar "Categories" group, S7 page, Move to project / out of project
+- [ ] Tests for every rule above (backend and frontend); older tests still pass
+
+**Gate:** create a standalone category, add tasks, see it on the Dashboard and in the sidebar, rename, reorder, move it into a project and back, and delete it.
+
 ## Definition of done
 
 A TODO item is ticked only when all of these are true:

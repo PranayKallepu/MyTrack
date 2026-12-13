@@ -12,6 +12,7 @@ from app.modules.hierarchy import service as hierarchy_service
 from app.modules.hierarchy.schemas import PhaseNode, SectionNode
 from app.modules.progress import service as progress_service
 from app.modules.progress.schemas import Progress
+from app.modules.progress.service import ProjectProgress
 from app.modules.projects import repository
 from app.modules.projects.models import Project
 from app.modules.projects.schemas import ProjectOut, ProjectTree
@@ -73,6 +74,18 @@ def get_tree(db: Session, project_id: uuid.UUID) -> ProjectTree:
     project = get_project(db, project_id)
     progress = progress_service.project_progress(db, project_id)
     categories = categories_service.list_categories(db, project_id)
+    return ProjectTree(
+        **ProjectOut.model_validate(project).model_dump(),
+        progress=progress.project,
+        categories=build_category_nodes(db, categories, progress),
+    )
+
+
+def build_category_nodes(
+    db: Session, categories: list[Category], progress: ProjectProgress
+) -> list[CategoryNode]:
+    """Categories with their phases, sections, tasks and progress; shared by project trees and
+    standalone category trees."""
     phases = hierarchy_service.list_phases(db, [c.id for c in categories])
     sections = hierarchy_service.list_sections(db, [p.id for p in phases])
     tasks = tasks_service.list_for_categories(db, [c.id for c in categories])
@@ -110,18 +123,14 @@ def get_tree(db: Session, project_id: uuid.UUID) -> ProjectTree:
             )
         )
 
-    return ProjectTree(
-        **ProjectOut.model_validate(project).model_dump(),
-        progress=progress.project,
-        categories=[
-            CategoryNode(
-                id=c.id,
-                name=c.name,
-                position=c.position,
-                progress=progress.category(c.id),
-                tasks=direct_tasks[c.id],
-                phases=phases_by_category[c.id],
-            )
-            for c in categories
-        ],
-    )
+    return [
+        CategoryNode(
+            id=c.id,
+            name=c.name,
+            position=c.position,
+            progress=progress.category(c.id),
+            tasks=direct_tasks[c.id],
+            phases=phases_by_category[c.id],
+        )
+        for c in categories
+    ]

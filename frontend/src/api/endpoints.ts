@@ -2,6 +2,7 @@ import { request } from './client'
 import type {
   CategoryWithProgress,
   Category,
+  CategoryTree,
   Dashboard,
   Phase,
   Project,
@@ -51,6 +52,13 @@ export const api = {
   deleteCategory: (id: string) => request<undefined>('DELETE', `/categories/${id}`),
   reorderCategories: (projectId: string, ids: string[]) =>
     request<undefined>('PUT', `/projects/${projectId}/categories/order`, { ids }),
+
+  listStandalone: () => request<CategoryWithProgress[]>('GET', '/categories'),
+  createStandalone: (name: string) => request<Category>('POST', '/categories', { name }),
+  reorderStandalone: (ids: string[]) => request<undefined>('PUT', '/categories/order', { ids }),
+  getCategoryTree: (id: string) => request<CategoryTree>('GET', `/categories/${id}/tree`),
+  moveCategory: (id: string, projectId: string | null) =>
+    request<Category>('POST', `/categories/${id}/move`, { projectId }),
 
   createPhase: (categoryId: string, name: string) =>
     request<Phase>('POST', `/categories/${categoryId}/phases`, { name }),

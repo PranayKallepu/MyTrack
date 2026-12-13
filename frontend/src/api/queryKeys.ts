@@ -10,4 +10,5 @@ export const queryKeys = {
   categories: (projectId: string) => ['categories', projectId] as const,
   task: (taskId: string) => ['task', taskId] as const,
   dashboard: ['dashboard'] as const,
+  standalone: ['standalone-categories'] as const,
 }

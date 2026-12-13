@@ -37,8 +37,17 @@ class ProjectProgress:
 
 
 def project_progress(db: Session, project_id: uuid.UUID) -> ProjectProgress:
+    return _build(repository.project_tree_rows(db, project_id))
+
+
+def category_tree_progress(db: Session, category_id: uuid.UUID) -> ProjectProgress:
+    """Progress inside one category (for standalone categories); `project` is that category."""
+    return _build(repository.category_tree_rows(db, category_id))
+
+
+def _build(rows: list[repository.TreeRow]) -> ProjectProgress:
     result = ProjectProgress()
-    for row in repository.project_tree_rows(db, project_id):
+    for row in rows:
         progress = calculate(row.done, row.total)
         if row.level == repository.LEVEL_PROJECT:
             result.project = progress
@@ -57,10 +66,15 @@ def projects_progress(db: Session, project_ids: list[uuid.UUID]) -> dict[uuid.UU
     return {pid: calculate(*totals.get(pid, (0, 0))) for pid in project_ids}
 
 
+def categories_progress(db: Session, category_ids: list[uuid.UUID]) -> dict[uuid.UUID, Progress]:
+    totals = repository.category_totals(db, category_ids)
+    return {cid: calculate(*totals.get(cid, (0, 0))) for cid in category_ids}
+
+
 def task_parents_progress(
     db: Session,
     *,
-    project_id: uuid.UUID,
+    project_id: uuid.UUID | None,
     category_id: uuid.UUID,
     phase_id: uuid.UUID | None,
     section_id: uuid.UUID | None,
@@ -70,12 +84,14 @@ def task_parents_progress(
     def ref(container_id: uuid.UUID, counts: tuple[int, int]) -> ProgressRef:
         return ProgressRef(id=container_id, **calculate(*counts).model_dump())
 
-    project = projects_progress(db, [project_id])[project_id]
+    project = projects_progress(db, [project_id])[project_id] if project_id else None
     return {
         "section": ref(section_id, repository.section_counts(db, section_id))
         if section_id
         else None,
         "phase": ref(phase_id, repository.phase_counts(db, phase_id)) if phase_id else None,
         "category": ref(category_id, repository.category_counts(db, category_id)),
-        "project": ProgressRef(id=project_id, **project.model_dump()),
+        "project": ProgressRef(id=project_id, **project.model_dump())
+        if project_id and project
+        else None,
     }

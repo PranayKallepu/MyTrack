@@ -129,7 +129,7 @@ Progress at every level is done tasks divided by all tasks under that level, cal
 2. **Section:** done tasks in the section / all tasks in the section.
 3. **Phase:** done tasks in all its sections / all tasks in all its sections.
 4. **Category:** done / all for every task with that `category_id`, direct and inside sections.
-5. **Project:** done / all across every category.
+5. **Project:** done / all across every category of that project. Standalone categories (v1.2, `project_id` null) have category progress only and count toward no project.
 6. **Empty group:** returns `{ done: 0, total: 0, percent: 0 }` and the UI shows an empty bar with "0 / 0", not a red 0%.
 7. **Rounding:** `percent = floor(done * 100 / total)`, so 100% appears only when everything is finished.
 8. **Archived projects** keep their progress; nothing is recalculated differently.

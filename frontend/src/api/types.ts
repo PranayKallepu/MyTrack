@@ -43,7 +43,8 @@ export interface ProjectCreated extends Project {
 }
 
 export interface Category extends CategoryBrief {
-  projectId: string
+  /** Null for a standalone category (version 1.2). */
+  projectId: string | null
   createdAt: string
   updatedAt: string
 }
@@ -113,6 +114,11 @@ export interface CategoryNode {
   phases: PhaseNode[]
 }
 
+/** GET /categories/{id}/tree: one category with everything below it. */
+export interface CategoryTree extends CategoryNode {
+  projectId: string | null
+}
+
 export interface ProjectTree extends ProjectWithProgress {
   categories: CategoryNode[]
 }
@@ -123,7 +129,7 @@ export interface TaskPatchResult {
     section: ProgressRef | null
     phase: ProgressRef | null
     category: ProgressRef
-    project: ProgressRef
+    project: ProgressRef | null
   }
 }
 
@@ -133,8 +139,9 @@ export interface DashboardTask {
   status: TaskStatus
   priority: TaskPriority
   dueDate: string
-  projectId: string
-  projectName: string
+  /** The project fields are null for tasks in a standalone category. */
+  projectId: string | null
+  projectName: string | null
   projectColor: string | null
   categoryId: string
   categoryName: string
@@ -144,6 +151,7 @@ export interface DashboardTask {
 export interface Dashboard {
   today: string
   projects: ProjectWithProgress[]
+  standaloneCategories: CategoryWithProgress[]
   overdue: DashboardTask[]
   dueSoon: DashboardTask[]
 }

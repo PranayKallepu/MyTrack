@@ -27,6 +27,8 @@ Every screen uses the same frame, which in React is one `AppLayout` component wr
 |  MyTrack   10% |                                               |
 |  + New project |                                               |
 |                |                                               |
+| CATEGORIES     |                                               |
+|  Notes      30% |                                               |
 | Archived       |                                               |
 | Settings       |                                               |
 +----------------+-----------------------------------------------+
@@ -38,13 +40,14 @@ Every screen uses the same frame, which in React is one `AppLayout` component wr
 | # | Screen | URL | What it shows | Main actions |
 | --- | --- | --- | --- | --- |
 | S1 | Login | `/login` | Password form | Sign in |
-| S2 | Dashboard | `/` | All active projects as cards with progress; overdue and due-in-7-days task lists | Open project, create project, open a task |
+| S2 | Dashboard | `/` | All active projects as cards with progress; standalone categories as visibly different cards (v1.2); overdue and due-in-7-days task lists | Open project or category, create project, create category, open a task |
 | S3 | Project workspace | `/projects/:projectId` | Category tabs, the selected category's sections, phases and tasks, progress at every level | Everything about categories, sections, phases and tasks |
 | S4 | Task panel | `/projects/:projectId?task=:taskId` | Slide-over on the right of S3 with all task fields | Edit fields, write notes, move, delete |
 | S5 | Project settings | `/projects/:projectId/settings` | Name, description, colour; category list with drag handles | Rename project, manage and reorder categories, archive, delete |
 | S6 | Archived projects | `/archived` | Archived projects list | Restore, delete permanently |
+| S7 | Standalone category | `/categories/:categoryId` | *(v1.2)* One category outside any project: its tasks, sections and phases, filters and progress, with the Task panel (`?task=`) | Same as S3 for one category, plus Rename, Move to project…, Delete |
 
-Modals used across screens: **New project**, **New category / section / phase** (one small name form), and **Confirm delete** (shows what will be removed, for example "This deletes 2 sections, 5 phases and 34 tasks").
+Modals used across screens: **New project**, **New category / section / phase** (one small name form; **New category** is also used for standalone categories), **Move to project** (a project dropdown, v1.2), and **Confirm delete** (shows what will be removed, for example "This deletes 2 sections, 5 phases and 34 tasks").
 
 The Task panel has its own URL query parameter so a browser refresh or a bookmark reopens the same task, the same way a modal route works in Next.js.
 
@@ -166,16 +169,25 @@ Saving is automatic: each field saves about 600 ms after you stop typing, and a 
 2. Read the Overdue and Due in 7 days lists across all projects.
 3. Click a task to jump to its workspace with the Task panel open.
 
+**F6. Standalone category (v1.2)**
+
+1. On the Dashboard (or in the sidebar) click **+ New category**, enter a name, Create. No project is chosen.
+2. The new category appears under "Standalone categories" on the Dashboard and in the sidebar "Categories" group; click it to open S7.
+3. Work in it exactly as in a project category (add sections, phases and tasks).
+4. Rename, reorder (drag on the Dashboard or in the sidebar) and delete from its `...` menu. **Move to project…** puts it into an active project as a new last tab; **Move out of project** in a project category's menu makes it standalone. A name already used in the target is refused.
+
 ## States and responsive rules
 
 | State | What the user sees |
 | --- | --- |
 | Empty project list | Illustration-free card: "No projects yet" + **Create your first project** button |
+| No standalone categories | A short line under the Standalone heading: "No standalone categories yet" + **+ New category** |
 | Empty category, section or phase | One grey line, "No tasks yet. Press N to add one." Progress shows "0 / 0" and an empty bar, not 0% red |
 | Loading | Grey skeleton rows in the shape of the list, never a full-page spinner |
 | Save failed | The field keeps your text, a red "Not saved, retry" label appears beside it |
 | Server down | A banner at the top: "Can't reach the server. Changes will not be saved." |
 | Not found | "This project no longer exists" + link back to Dashboard |
+| Unexpected error | If a screen fails to draw, a full-page message "Something went wrong" with a **Reload** button replaces the blank page |
 
 **Responsive rules (Tailwind breakpoints)**
 
@@ -196,3 +208,4 @@ Details settled while building the screens; the design above is unchanged.
 - Section and phase names are renamed by clicking them, or through **Rename** in the `...` menu; categories are renamed in S5.
 - Drag handles sit on the left of tasks, phases, sections, category tabs, S5 category rows and sidebar projects. They also work from the keyboard: focus the handle, press Space, use the arrow keys, then Space again. Dragging is turned off while list filters or the sidebar search are active, because hidden rows would make the new position unclear.
 - Moving a task to another category or phase is done with **Move to…** in the Task panel.
+- **Standalone categories (v1.2):** Dashboard cards use a dashed border, a "Category" badge and no colour dot, so they cannot be mistaken for projects. Overdue and Due-soon rows for standalone tasks read "Standalone › Category" and link to `/categories/:categoryId?task=:taskId`. Tasks can move only between categories of the same project, or between standalone categories. There is no archive state for standalone categories.

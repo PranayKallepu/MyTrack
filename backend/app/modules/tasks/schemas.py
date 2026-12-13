@@ -79,7 +79,7 @@ class ParentProgress(BaseModel):
     section: ProgressRef | None
     phase: ProgressRef | None
     category: ProgressRef
-    project: ProgressRef
+    project: ProgressRef | None  # null for tasks in a standalone category
 
 
 class TaskPatchResult(BaseModel):

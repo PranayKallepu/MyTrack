@@ -116,7 +116,7 @@ def move_task(
     target = categories_service.get_categories(db, [category_id])
     if not target or target[0].project_id != source.project_id:
         raise InvalidMove(
-            "Tasks can only move to a category of the same project.",
+            "Tasks can only move within one project, or between standalone categories.",
             details=[{"field": "category_id", "issue": "not in this project"}],
         )
     if section_id is not None and not section_belongs_to_category(db, section_id, category_id):
