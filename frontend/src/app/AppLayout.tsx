@@ -14,6 +14,8 @@ import Sidebar from './Sidebar'
 export default function AppLayout() {
   const [search, setSearch] = useState('')
   const [menuOpen, setMenuOpen] = useState(false)
+  // Bumped each time the phone search button is pressed, so the drawer focuses its filter box.
+  const [searchFocusRequest, setSearchFocusRequest] = useState(0)
   const [newProject, setNewProject] = useState(false)
   const [newCategory, setNewCategory] = useState(false)
   const createCategory = useCreateStandalone()
@@ -27,10 +29,10 @@ export default function AppLayout() {
           Can't reach the server. Changes will not be saved.
         </div>
       )}
-      <header className="flex h-14 shrink-0 items-center gap-3 border-b border-gray-200 bg-white px-4">
+      <header className="flex h-14 shrink-0 items-center gap-2 border-b border-gray-200 bg-white px-3 sm:gap-3 sm:px-4">
         <button
           type="button"
-          className="rounded p-1 text-gray-600 hover:bg-gray-100 md:hidden"
+          className="flex h-11 w-11 items-center justify-center rounded text-gray-600 hover:bg-gray-100 md:hidden"
           aria-label="Open menu"
           aria-expanded={menuOpen}
           onClick={() => setMenuOpen((open) => !open)}
@@ -47,11 +49,25 @@ export default function AppLayout() {
           placeholder="Search projects"
           value={search}
           onChange={(event) => setSearch(event.target.value)}
-          className="w-36 rounded-md border border-gray-300 px-3 py-1 text-sm focus:border-primary-500 focus:outline-none sm:ml-6 sm:w-56"
+          className="hidden w-56 rounded-md border border-gray-300 px-3 py-1 text-sm focus:border-primary-500 focus:outline-none sm:ml-6 sm:block"
         />
         {/* ml-auto pins theme + avatar to the far right (the search keeps its place by the logo). */}
-        <div className="ml-auto flex items-center gap-3">
-          <ThemeToggle />
+        <div className="ml-auto flex items-center gap-2 sm:gap-3">
+          {/* Phones: search lives in the drawer; this button opens it and focuses the filter box. */}
+          <button
+            type="button"
+            aria-label="Search projects on phone"
+            onClick={() => {
+              setMenuOpen(true)
+              setSearchFocusRequest((count) => count + 1)
+            }}
+            className="flex h-11 w-11 items-center justify-center rounded text-gray-600 hover:bg-gray-100 sm:hidden"
+          >
+            <span aria-hidden="true">🔍</span>
+          </button>
+          <div className="hidden sm:block">
+            <ThemeToggle />
+          </div>
           <ProfileMenu />
         </div>
       </header>
@@ -63,6 +79,8 @@ export default function AppLayout() {
         >
           <Sidebar
             search={search}
+            onSearchChange={setSearch}
+            searchFocusRequest={searchFocusRequest}
             onNewProject={() => setNewProject(true)}
             onNewCategory={() => setNewCategory(true)}
             onNavigate={() => setMenuOpen(false)}
@@ -120,7 +138,7 @@ function ProfileMenu() {
         aria-haspopup="menu"
         aria-expanded={open}
         onClick={() => setOpen((value) => !value)}
-        className="flex h-8 w-8 items-center justify-center rounded-full bg-primary-100 text-sm font-semibold text-primary-700"
+        className="flex h-11 w-11 items-center justify-center rounded-full bg-primary-100 text-sm font-semibold text-primary-700 sm:h-8 sm:w-8"
         title={me.data?.email}
       >
         {me.data?.email.charAt(0).toUpperCase() ?? '?'}
@@ -131,11 +149,16 @@ function ProfileMenu() {
           className="absolute right-0 z-50 mt-2 w-56 rounded-md border border-gray-200 bg-white py-1 shadow-lg"
         >
           <p className="truncate px-3 py-2 text-xs text-gray-500">{me.data?.email}</p>
+          {/* Phones: the top bar has no room for the theme selector. */}
+          <div className="flex items-center justify-between gap-2 px-3 py-2 sm:hidden">
+            <span className="text-sm text-gray-700">Theme</span>
+            <ThemeToggle />
+          </div>
           <button
             type="button"
             role="menuitem"
             onClick={() => logout.mutate()}
-            className="block w-full px-3 py-2 text-left text-sm text-gray-700 hover:bg-gray-100"
+            className="block w-full px-3 py-2 text-left text-sm text-gray-700 hover:bg-gray-100 max-md:py-3"
           >
             Log out
           </button>

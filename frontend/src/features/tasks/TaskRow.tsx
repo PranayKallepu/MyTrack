@@ -28,21 +28,24 @@ export default function TaskRow({ task, onOpen, onChange, handle }: Props) {
       ) : (
         <span className="w-3" />
       )}
-      <input
-        type="checkbox"
-        checked={done}
-        aria-label={done ? `Mark "${task.title}" as to do` : `Mark "${task.title}" as done`}
-        onChange={() => onChange(task.id, { status: done ? 'todo' : 'done' })}
-        className="h-4 w-4 cursor-pointer rounded border-gray-300 text-green-600 focus:ring-green-500"
-      />
+      {/* The label gives the small checkbox a 44px tap area on phones. */}
+      <label className="flex items-center justify-center max-md:h-11 max-md:w-11">
+        <input
+          type="checkbox"
+          checked={done}
+          aria-label={done ? `Mark "${task.title}" as to do` : `Mark "${task.title}" as done`}
+          onChange={() => onChange(task.id, { status: done ? 'todo' : 'done' })}
+          className="h-4 w-4 cursor-pointer rounded border-gray-300 text-green-600 focus:ring-green-500"
+        />
+      </label>
       <button
         type="button"
         onClick={() => onOpen(task.id)}
-        className={`min-w-0 flex-1 truncate text-left text-sm hover:text-primary-700 ${done ? 'text-gray-400 line-through' : 'text-gray-900'}`}
+        className={`min-w-0 flex-1 truncate text-left text-sm hover:text-primary-700 max-md:py-3 ${done ? 'text-gray-400 line-through' : 'text-gray-900'}`}
       >
         {task.title}
       </button>
-      <div className="flex flex-wrap items-center gap-2 pl-7 sm:flex-nowrap sm:pl-0">
+      <div className="flex flex-wrap items-center gap-2 pl-7 max-md:pl-14 sm:flex-nowrap sm:pl-0">
         <StatusChip value={task.status} onChange={(status) => onChange(task.id, { status })} />
         <PriorityChip
           value={task.priority}

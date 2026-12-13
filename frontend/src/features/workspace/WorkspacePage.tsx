@@ -70,47 +70,50 @@ export default function WorkspacePage() {
             <p className="mt-1 text-xs font-medium text-amber-700">Archived project</p>
           )}
         </div>
-        <div className="flex items-center gap-3">
+        <div className="flex flex-wrap items-center gap-x-3 gap-y-2">
           <span className="text-sm text-gray-500">Overall</span>
           <ProgressBar progress={project.progress} />
           <Link
             to={`/projects/${project.id}/settings`}
-            className="rounded-md border border-gray-300 bg-white px-3 py-1.5 text-sm text-gray-700 hover:bg-gray-50"
+            className="rounded-md border border-gray-300 bg-white px-3 py-1.5 text-sm text-gray-700 hover:bg-gray-50 max-md:flex max-md:min-h-11 max-md:items-center"
           >
             Settings
           </Link>
         </div>
       </header>
 
-      <div className="mb-4 flex items-center gap-2 overflow-x-auto border-b border-gray-200 pb-2">
-        <SortableList
-          direction="horizontal"
-          className="flex gap-1"
-          items={categories}
-          onReorder={(ids) => reorder.mutate({ kind: 'categories', ids })}
-          renderItem={(c, handle) => (
-            <div className="group flex items-center">
-              <DragHandle handle={handle} label={`Reorder category ${c.name}`} />
-              <button
-                type="button"
-                role="tab"
-                aria-selected={c.id === category?.id}
-                onClick={() => setParam('category', c.id)}
-                className={`rounded-md px-3 py-1.5 text-sm whitespace-nowrap ${
-                  c.id === category?.id
-                    ? 'bg-primary-600 font-medium text-white'
-                    : 'bg-white text-gray-700 hover:bg-gray-100'
-                }`}
-              >
-                {c.name} {c.progress.total ? `${c.progress.percent}%` : ''}
-              </button>
-            </div>
-          )}
-        />
+      <div className="mb-4 flex items-center gap-2 border-b border-gray-200 pb-2">
+        {/* Only the tabs scroll; + Category stays pinned at the right edge. */}
+        <div className="min-w-0 flex-1 overflow-x-auto [scrollbar-width:none] [&::-webkit-scrollbar]:hidden">
+          <SortableList
+            direction="horizontal"
+            className="flex gap-1"
+            items={categories}
+            onReorder={(ids) => reorder.mutate({ kind: 'categories', ids })}
+            renderItem={(c, handle) => (
+              <div className="group flex items-center">
+                <DragHandle handle={handle} label={`Reorder category ${c.name}`} />
+                <button
+                  type="button"
+                  role="tab"
+                  aria-selected={c.id === category?.id}
+                  onClick={() => setParam('category', c.id)}
+                  className={`rounded-md px-3 py-1.5 text-sm whitespace-nowrap max-md:py-3 ${
+                    c.id === category?.id
+                      ? 'bg-primary-600 font-medium text-white'
+                      : 'bg-white text-gray-700 hover:bg-gray-100'
+                  }`}
+                >
+                  {c.name} {c.progress.total ? `${c.progress.percent}%` : ''}
+                </button>
+              </div>
+            )}
+          />
+        </div>
         <button
           type="button"
           onClick={() => setNewCategory(true)}
-          className="rounded-md px-3 py-1.5 text-sm whitespace-nowrap text-primary-600 hover:bg-primary-50"
+          className="shrink-0 rounded-md px-3 py-1.5 text-sm whitespace-nowrap text-primary-600 hover:bg-primary-50 max-md:py-3"
         >
           + Category
         </button>

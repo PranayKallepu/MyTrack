@@ -32,7 +32,7 @@ export default function FilterBar({
         ]}
         className="bg-white ring-1 ring-gray-300"
       />
-      <label className="flex items-center gap-1.5">
+      <label className="flex items-center gap-1.5 max-md:min-h-11">
         <input
           type="checkbox"
           checked={filters.hideDone}

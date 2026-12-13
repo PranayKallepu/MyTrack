@@ -122,7 +122,7 @@ export default function CategoryView(props: Props) {
             <button
               type="button"
               onClick={() => setDialog({ kind: 'newSection', phase })}
-              className="mt-2 rounded px-2 py-1 text-sm text-primary-600 hover:bg-primary-50"
+              className="mt-2 rounded px-2 py-1 text-sm text-primary-600 hover:bg-primary-50 max-md:py-3"
             >
               + Phase
             </button>
@@ -132,7 +132,7 @@ export default function CategoryView(props: Props) {
       <button
         type="button"
         onClick={() => setDialog({ kind: 'newPhase' })}
-        className="mt-3 rounded px-2 py-1 text-sm text-primary-600 hover:bg-primary-50"
+        className="mt-3 rounded px-2 py-1 text-sm text-primary-600 hover:bg-primary-50 max-md:py-3"
       >
         + Section
       </button>
@@ -254,7 +254,7 @@ function BlockHeader({
         aria-expanded={!collapsed}
         aria-label={`${collapsed ? 'Expand' : 'Collapse'} ${name}`}
         onClick={onToggle}
-        className="w-4 text-gray-500"
+        className="w-4 text-gray-500 max-md:flex max-md:h-11 max-md:w-8 max-md:items-center max-md:justify-center"
       >
         {collapsed ? '▸' : '▾'}
       </button>

@@ -1,9 +1,21 @@
-import { screen } from '@testing-library/react'
+import { screen, within } from '@testing-library/react'
 import userEvent from '@testing-library/user-event'
 import { Route, Routes } from 'react-router'
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest'
 import { mockFetch, renderWithProviders } from '../test/utils'
 import AppLayout from './AppLayout'
+
+const project = (id: string, name: string) => ({
+  id,
+  name,
+  description: null,
+  color: null,
+  status: 'active',
+  position: 0,
+  created_at: '',
+  updated_at: '',
+  progress: { done: 0, total: 0, percent: 0 },
+})
 
 beforeEach(() => {
   vi.stubGlobal(
@@ -16,7 +28,9 @@ beforeEach(() => {
   )
   const { fetchMock } = mockFetch({
     'GET /auth/me': () => ({ json: { id: 'u1', email: 'owner@example.com' } }),
-    'GET /projects?status=active': () => ({ json: [] }),
+    'GET /projects?status=active': () => ({
+      json: [project('p1', 'VSP Phone'), project('p2', 'Billing')],
+    }),
     'GET /categories': () => ({ json: [] }),
   })
   vi.stubGlobal('fetch', vi.fn(fetchMock))
@@ -61,5 +75,40 @@ describe('AppLayout header', () => {
     expect(menu).toHaveClass('right-0')
     expect(menu).toHaveTextContent('owner@example.com')
     expect(screen.getByRole('menuitem', { name: 'Log out' })).toBeInTheDocument()
+  })
+
+  it('hides the search box and theme selector from the bar on phones', () => {
+    setup()
+    expect(screen.getByLabelText('Search projects')).toHaveClass('hidden', 'sm:block')
+    expect(screen.getByLabelText('Theme').parentElement).toHaveClass('hidden', 'sm:block')
+  })
+
+  it('has 44px menu and avatar buttons on phones', async () => {
+    setup()
+    expect(screen.getByRole('button', { name: 'Open menu' })).toHaveClass('h-11', 'w-11')
+    expect(await screen.findByRole('button', { name: 'O' })).toHaveClass('h-11', 'w-11', 'sm:h-8')
+  })
+
+  it('moves the theme selector into the profile menu on phones', async () => {
+    setup()
+    await userEvent.click(await screen.findByRole('button', { name: 'O' }))
+    expect(within(screen.getByRole('menu')).getByLabelText('Theme')).toBeInTheDocument()
+  })
+
+  it('the phone search button opens the drawer and focuses its filter box', async () => {
+    setup()
+    const drawer = screen.getByRole('complementary')
+    expect(drawer).not.toHaveClass('fixed')
+    await userEvent.click(screen.getByRole('button', { name: 'Search projects on phone' }))
+    expect(drawer).toHaveClass('fixed')
+    expect(screen.getByLabelText('Filter projects')).toHaveFocus()
+  })
+
+  it('filters the project list from the drawer box', async () => {
+    setup()
+    await screen.findByText('Billing')
+    await userEvent.type(screen.getByLabelText('Filter projects'), 'bill')
+    expect(screen.queryByText('VSP Phone')).not.toBeInTheDocument()
+    expect(screen.getByText('Billing')).toBeInTheDocument()
   })
 })

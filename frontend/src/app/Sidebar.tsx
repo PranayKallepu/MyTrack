@@ -1,3 +1,4 @@
+import { useEffect, useRef } from 'react'
 import { NavLink, useMatch } from 'react-router'
 import SortableList, { DragHandle } from '../components/SortableList'
 import { ColorDot } from '../features/projects/ColorPicker'
@@ -9,6 +10,9 @@ import { useProjects, useReorderProjects } from '../features/projects/useProject
 
 interface Props {
   search: string
+  onSearchChange: (value: string) => void
+  /** Changes whenever the phone search button asks the filter box to take focus. */
+  searchFocusRequest: number
   onNewProject: () => void
   onNewCategory: () => void
   onNavigate: () => void
@@ -19,7 +23,19 @@ const linkClass = ({ isActive }: { isActive: boolean }) =>
     isActive ? 'bg-primary-50 font-medium text-primary-700' : 'text-gray-700 hover:bg-gray-100'
   }`
 
-export default function Sidebar({ search, onNewProject, onNewCategory, onNavigate }: Props) {
+export default function Sidebar({
+  search,
+  onSearchChange,
+  searchFocusRequest,
+  onNewProject,
+  onNewCategory,
+  onNavigate,
+}: Props) {
+  const filterRef = useRef<HTMLInputElement>(null)
+  useEffect(() => {
+    if (searchFocusRequest > 0) filterRef.current?.focus()
+  }, [searchFocusRequest])
+
   const projects = useProjects('active')
   const reorder = useReorderProjects()
   const categories = useStandaloneCategories()
@@ -33,6 +49,17 @@ export default function Sidebar({ search, onNewProject, onNewCategory, onNavigat
 
   return (
     <nav aria-label="Main" className="flex h-full flex-col gap-4 overflow-y-auto p-3">
+      {/* Phones only: the top bar search is hidden below sm, so the drawer carries a filter. */}
+      <input
+        ref={filterRef}
+        type="search"
+        aria-label="Filter projects"
+        placeholder="Search projects"
+        value={search}
+        onChange={(event) => onSearchChange(event.target.value)}
+        className="w-full rounded-md border border-gray-300 px-3 py-3 text-sm focus:border-primary-500 focus:outline-none sm:hidden"
+      />
+
       <NavLink to="/" end className={linkClass} onClick={onNavigate}>
         <span aria-hidden="true">▦</span>
         <span className="sidebar-label">Dashboard</span>

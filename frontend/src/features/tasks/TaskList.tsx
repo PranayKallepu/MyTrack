@@ -54,7 +54,7 @@ export default function TaskList(props: Props) {
         <button
           type="button"
           onClick={props.onStartAdding}
-          className="mt-1 ml-2 rounded px-2 py-1 text-sm text-primary-600 hover:bg-primary-50"
+          className="mt-1 ml-2 rounded px-2 py-1 text-sm text-primary-600 hover:bg-primary-50 max-md:py-3"
         >
           + Task
         </button>
@@ -110,7 +110,7 @@ export function AddTaskRow({
         onChange={(event) => setTitle(event.target.value)}
         onKeyDown={onKeyDown}
         onBlur={() => !title.trim() && onDone()}
-        className="w-full rounded-md border border-primary-300 px-2 py-1 text-sm focus:border-primary-500 focus:outline-none"
+        className="w-full rounded-md border border-primary-300 px-2 py-1 text-sm focus:border-primary-500 focus:outline-none max-md:py-3"
       />
       {error && <p className="mt-1 text-xs text-red-600">{error}</p>}
     </div>

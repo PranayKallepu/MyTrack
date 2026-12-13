@@ -28,7 +28,7 @@ export default function ActionsMenu({ label, actions }: { label: string; actions
         aria-haspopup="menu"
         aria-expanded={open}
         onClick={() => setOpen((value) => !value)}
-        className="rounded px-1.5 text-gray-500 hover:bg-gray-200"
+        className="rounded px-1.5 text-gray-500 hover:bg-gray-200 max-md:h-11 max-md:min-w-11"
       >
         ⋯
       </button>
@@ -46,7 +46,7 @@ export default function ActionsMenu({ label, actions }: { label: string; actions
                 setOpen(false)
                 action.onSelect()
               }}
-              className={`block w-full px-3 py-1.5 text-left text-sm hover:bg-gray-100 ${action.danger ? 'text-red-600' : 'text-gray-700'}`}
+              className={`block w-full px-3 py-1.5 text-left text-sm hover:bg-gray-100 max-md:py-3 ${action.danger ? 'text-red-600' : 'text-gray-700'}`}
             >
               {action.label}
             </button>

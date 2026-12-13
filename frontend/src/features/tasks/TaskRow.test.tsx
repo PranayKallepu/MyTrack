@@ -62,3 +62,27 @@ describe('TaskRow', () => {
     expect(screen.queryByTitle('Overdue')).not.toBeInTheDocument()
   })
 })
+
+// jsdom has no layout, so these check the classes that give phones 44px tap targets.
+describe('TaskRow tap targets below md', () => {
+  const handle = { 'data-handle': 'x' } as unknown as Parameters<typeof TaskRow>[0]['handle']
+
+  it('gives the checkbox a 44px label area', () => {
+    render(<TaskRow task={task} onOpen={vi.fn()} onChange={vi.fn()} />)
+    expect(screen.getByRole('checkbox').closest('label')).toHaveClass('max-md:h-11', 'max-md:w-11')
+  })
+
+  it('makes the status and priority selects 44px tall', () => {
+    render(<TaskRow task={task} onOpen={vi.fn()} onChange={vi.fn()} />)
+    expect(screen.getByLabelText('Status')).toHaveClass('max-md:min-h-11')
+    expect(screen.getByLabelText('Priority')).toHaveClass('max-md:min-h-11')
+  })
+
+  it('keeps the drag handle visible and 44px tall on phones', () => {
+    render(<TaskRow task={task} onOpen={vi.fn()} onChange={vi.fn()} handle={handle} />)
+    expect(screen.getByLabelText(`Reorder ${task.title}`)).toHaveClass(
+      'max-md:h-11',
+      'max-md:opacity-100',
+    )
+  })
+})

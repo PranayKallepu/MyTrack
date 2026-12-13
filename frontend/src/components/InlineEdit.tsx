@@ -35,7 +35,7 @@ export default function InlineEdit({
         type="button"
         title="Click to rename"
         onClick={() => setDraft(value)}
-        className={`cursor-text rounded px-1 text-left hover:bg-gray-100 ${className}`}
+        className={`cursor-text rounded px-1 text-left hover:bg-gray-100 max-md:min-h-11 ${className}`}
       >
         {value}
       </button>

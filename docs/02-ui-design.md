@@ -193,7 +193,9 @@ Saving is automatic: each field saves about 600 ms after you stop typing, and a 
 
 - `lg` (1024px and up): sidebar visible, Task panel slides over the right side.
 - `md` (768px to 1023px): sidebar collapses to icons, Task panel takes 60% of width.
-- Below `md` (phones): sidebar becomes a menu button, category tabs scroll sideways, Task panel opens full screen.
+- Below `md` (phones): sidebar becomes a menu button, category tabs scroll sideways (the **+ Category** button stays pinned at the right), Task panel opens full screen.
+- Below `sm` (under 640px) the top bar fits one row at 320px: the search box becomes a magnifier button that opens the menu drawer with a filter box at its top, the theme selector moves into the profile menu, and the avatar and menu button are 44px. The page never scrolls sideways at 320 to 414px.
+- Below `md`, every tap target is at least 44px tall: status, priority and filter selects, checkboxes, drag handles (always visible, because there is no hover), tabs, **+ Section / + Phase / + Task**, block arrows and `...` menus. Desktop sizes are unchanged. The project header's Overall bar and Settings link wrap onto a second line when they do not fit.
 
 **Visual basics**: Tailwind's default palette, one accent colour (`primary`, the MyTrack logo blue: `primary-500` = `#178DD9`, buttons and links use `primary-600` = `#0170B0` so white text passes WCAG AA; the full scale lives in `frontend/src/index.css`), green for Done, amber for due soon, red for overdue and errors. Light and dark themes (issue #1): a Light / Dark / System selector in the top bar, default System, saved in the browser; status colours keep their meaning in both themes.
 
