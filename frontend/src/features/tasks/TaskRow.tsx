@@ -45,7 +45,7 @@ export default function TaskRow({ task, onOpen, onChange, handle }: Props) {
       >
         {task.title}
       </button>
-      <div className="flex flex-wrap items-center gap-2 pl-7 max-md:pl-14 sm:flex-nowrap sm:pl-0">
+      <div className="flex flex-nowrap items-center gap-2 pl-7 sm:pl-0 [&_select]:min-w-0 max-md:[&_select]:px-2 max-md:[&_select]:py-1 max-md:[&_select]:pr-6 max-md:[&_select]:text-xs">
         <StatusChip value={task.status} onChange={(status) => onChange(task.id, { status })} />
         <PriorityChip
           value={task.priority}
