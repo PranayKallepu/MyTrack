@@ -47,10 +47,13 @@ export default function AppLayout() {
           placeholder="Search projects"
           value={search}
           onChange={(event) => setSearch(event.target.value)}
-          className="ml-auto w-36 rounded-md border border-gray-300 px-3 py-1 text-sm focus:border-indigo-500 focus:outline-none sm:ml-6 sm:w-56"
+          className="w-36 rounded-md border border-gray-300 px-3 py-1 text-sm focus:border-indigo-500 focus:outline-none sm:ml-6 sm:w-56"
         />
-        <ThemeToggle />
-        <ProfileMenu />
+        {/* ml-auto pins theme + avatar to the far right (the search keeps its place by the logo). */}
+        <div className="ml-auto flex items-center gap-3">
+          <ThemeToggle />
+          <ProfileMenu />
+        </div>
       </header>
 
       <div className="flex min-h-0 flex-1">
