@@ -1,4 +1,5 @@
 import Dropdown from '../../components/Dropdown'
+import { selectBorder } from '../../components/selectStyle'
 import { PRIORITIES, PRIORITY_LABELS, STATUSES, STATUS_LABELS } from '../../components/labels'
 import type { TaskFilters } from '../tasks/filters'
 
@@ -20,7 +21,7 @@ export default function FilterBar({
           { value: 'all', label: 'Any status' },
           ...STATUSES.map((s) => ({ value: s, label: STATUS_LABELS[s] })),
         ]}
-        className="bg-white ring-1 ring-gray-300"
+        className={selectBorder}
       />
       <Dropdown
         label="Filter by priority"
@@ -30,7 +31,7 @@ export default function FilterBar({
           { value: 'all', label: 'Any priority' },
           ...PRIORITIES.map((p) => ({ value: p, label: PRIORITY_LABELS[p] })),
         ]}
-        className="bg-white ring-1 ring-gray-300"
+        className={selectBorder}
       />
       <label className="flex items-center gap-1.5 max-md:min-h-11">
         <input

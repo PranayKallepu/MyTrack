@@ -3,10 +3,10 @@ import Dropdown from './Dropdown'
 import { STATUSES, STATUS_LABELS } from './labels'
 
 const COLORS: Record<TaskStatus, string> = {
-  todo: 'bg-gray-100 text-gray-700',
-  in_progress: 'bg-primary-100 text-primary-700',
-  blocked: 'bg-red-100 text-red-700',
-  done: 'bg-green-100 text-green-700',
+  todo: 'border-transparent bg-gray-100 text-gray-700',
+  in_progress: 'border-transparent bg-primary-100 text-primary-700',
+  blocked: 'border-transparent bg-red-100 text-red-700',
+  done: 'border-transparent bg-green-100 text-green-700',
 }
 
 export default function StatusChip({

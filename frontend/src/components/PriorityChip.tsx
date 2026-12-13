@@ -3,9 +3,9 @@ import Dropdown from './Dropdown'
 import { PRIORITIES, PRIORITY_LABELS } from './labels'
 
 const COLORS: Record<TaskPriority, string> = {
-  low: 'bg-gray-100 text-gray-600',
-  medium: 'bg-amber-50 text-amber-700',
-  high: 'bg-orange-100 text-orange-800',
+  low: 'border-transparent bg-gray-100 text-gray-600',
+  medium: 'border-transparent bg-amber-50 text-amber-700',
+  high: 'border-transparent bg-orange-100 text-orange-800',
 }
 
 export default function PriorityChip({

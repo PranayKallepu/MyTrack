@@ -3,6 +3,7 @@ import type { ProjectTree, TaskParent } from '../../api/types'
 import Button from '../../components/Button'
 import { errorMessage } from '../../components/labels'
 import Modal from '../../components/Modal'
+import { selectBorder, selectClass } from '../../components/selectStyle'
 
 interface Props {
   tree: ProjectTree
@@ -38,7 +39,7 @@ export default function MoveTaskModal({ tree, current, onMove, onClose }: Props)
         <select
           value={target}
           onChange={(event) => setTarget(event.target.value)}
-          className="mt-1 block w-full rounded-md border border-gray-300 px-3 py-2 text-sm"
+          className={`mt-1 block w-full ${selectClass} ${selectBorder}`}
         >
           {tree.categories.map((category) => (
             <optgroup key={category.id} label={category.name}>

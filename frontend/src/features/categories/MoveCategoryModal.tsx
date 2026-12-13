@@ -2,6 +2,7 @@ import { useState } from 'react'
 import Button from '../../components/Button'
 import { errorMessage } from '../../components/labels'
 import Modal from '../../components/Modal'
+import { selectBorder, selectClass } from '../../components/selectStyle'
 import { useProjects } from '../projects/useProjects'
 
 interface Props {
@@ -45,7 +46,7 @@ export default function MoveCategoryModal({
         <select
           value={target}
           onChange={(event) => setTarget(event.target.value)}
-          className="mt-1 block w-full rounded-md border border-gray-300 px-3 py-2 text-sm"
+          className={`mt-1 block w-full ${selectClass} ${selectBorder}`}
         >
           <option value={STANDALONE}>No project (standalone)</option>
           {(projects.data ?? []).map((project) => (

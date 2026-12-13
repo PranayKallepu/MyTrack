@@ -18,6 +18,7 @@ import Skeleton from '../../components/Skeleton'
 import { useDeleteTask, useMoveTask, useUpdateTask } from '../workspace/useWorkspace'
 import { breadcrumbFor } from './breadcrumb'
 import MoveTaskModal from './MoveTaskModal'
+import { selectBorder, selectClass } from '../../components/selectStyle'
 import SaveLabel from './SaveLabel'
 import { useAutosave } from './useAutosave'
 
@@ -143,7 +144,7 @@ function TaskForm({ task, tree, onClose }: { task: Task; tree: ProjectTree; onCl
           id="task-status"
           value={status.value}
           onChange={(event) => status.change(event.target.value as Task['status'], true)}
-          className="rounded-md border border-gray-300 px-2 py-1"
+          className={`${selectClass} ${selectBorder}`}
         >
           {STATUSES.map((s) => (
             <option key={s} value={s}>
@@ -162,7 +163,7 @@ function TaskForm({ task, tree, onClose }: { task: Task; tree: ProjectTree; onCl
           id="task-priority"
           value={priority.value}
           onChange={(event) => priority.change(event.target.value as Task['priority'], true)}
-          className="rounded-md border border-gray-300 px-2 py-1"
+          className={`${selectClass} ${selectBorder}`}
         >
           {PRIORITIES.map((p) => (
             <option key={p} value={p}>
@@ -182,7 +183,7 @@ function TaskForm({ task, tree, onClose }: { task: Task; tree: ProjectTree; onCl
           type="date"
           value={dueDate.value ?? ''}
           onChange={(event) => dueDate.change(event.target.value || null, true)}
-          className="rounded-md border border-gray-300 px-2 py-1"
+          className="rounded-md border border-gray-300 px-3 py-1.5 text-sm max-md:min-h-11"
         />
         <span className="w-24">
           <SaveLabel state={dueDate.state} onRetry={dueDate.retry} />

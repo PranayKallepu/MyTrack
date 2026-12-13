@@ -1,3 +1,5 @@
+import { selectClass } from './selectStyle'
+
 interface Option<T extends string> {
   value: T
   label: string
@@ -24,7 +26,7 @@ export default function Dropdown<T extends string>({
       aria-label={label}
       value={value}
       onChange={(event) => onChange(event.target.value as T)}
-      className={`cursor-pointer rounded-full border-0 py-0.5 pr-6 pl-2 text-xs font-medium focus:ring-2 focus:ring-primary-500 max-md:min-h-11 max-md:pl-3 ${className}`}
+      className={`${selectClass} font-medium ${className}`}
     >
       {options.map((option) => (
         <option key={option.value} value={option.value}>
