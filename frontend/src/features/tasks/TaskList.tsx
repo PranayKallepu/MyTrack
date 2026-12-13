@@ -1,3 +1,4 @@
+import { Plus } from 'lucide-react'
 import { useState, type KeyboardEvent } from 'react'
 import type { TaskFields, TaskParent, TaskSummary } from '../../api/types'
 import { errorMessage } from '../../components/labels'
@@ -53,10 +54,12 @@ export default function TaskList(props: Props) {
       ) : (
         <button
           type="button"
+          aria-label="+ Task"
           onClick={props.onStartAdding}
-          className="mt-1 ml-2 rounded px-2 py-1 text-sm text-primary-600 hover:bg-primary-50 max-md:py-3"
+          className="mt-1 ml-2 inline-flex items-center gap-1 rounded px-2 py-1 text-sm text-primary-600 hover:bg-primary-50 max-md:py-3"
         >
-          + Task
+          <Plus size={14} aria-hidden="true" />
+          Task
         </button>
       )}
     </div>

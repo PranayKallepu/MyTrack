@@ -1,3 +1,4 @@
+import { MoreHorizontal } from 'lucide-react'
 import { useEffect, useRef, useState } from 'react'
 
 interface Action {
@@ -30,7 +31,7 @@ export default function ActionsMenu({ label, actions }: { label: string; actions
         onClick={() => setOpen((value) => !value)}
         className="rounded px-1.5 text-gray-500 hover:bg-gray-200 max-md:h-11 max-md:min-w-11"
       >
-        ⋯
+        <MoreHorizontal size={16} />
       </button>
       {open && (
         <div

@@ -1,3 +1,4 @@
+import { LogOut, Search } from 'lucide-react'
 import { useState } from 'react'
 import { Suspense } from 'react'
 import { Outlet, useNavigate } from 'react-router'
@@ -63,7 +64,7 @@ export default function AppLayout() {
             }}
             className="flex h-11 w-11 items-center justify-center rounded text-gray-600 hover:bg-gray-100 sm:hidden"
           >
-            <span aria-hidden="true">🔍</span>
+            <Search size={18} />
           </button>
           <div className="hidden sm:block">
             <ThemeToggle />
@@ -160,7 +161,10 @@ function ProfileMenu() {
             onClick={() => logout.mutate()}
             className="block w-full px-3 py-2 text-left text-sm text-gray-700 hover:bg-gray-100 max-md:py-3"
           >
-            Log out
+            <span className="flex items-center gap-2">
+              <LogOut size={16} />
+              Log out
+            </span>
           </button>
         </div>
       )}

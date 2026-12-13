@@ -1,3 +1,4 @@
+import { GripVertical } from 'lucide-react'
 import {
   closestCenter,
   DndContext,
@@ -109,7 +110,7 @@ export function DragHandle({ handle, label }: { handle: HandleProps; label: stri
       title="Drag to reorder"
       className="cursor-grab touch-none px-1 text-gray-400 opacity-0 group-hover:opacity-100 focus:opacity-100 active:cursor-grabbing max-md:flex max-md:h-11 max-md:w-8 max-md:items-center max-md:justify-center max-md:opacity-100"
     >
-      ⠿
+      <GripVertical size={16} />
     </span>
   )
 }

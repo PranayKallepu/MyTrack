@@ -77,3 +77,13 @@ describe('TaskList', () => {
     expect(screen.getByText('No tasks match the filters.')).toBeInTheDocument()
   })
 })
+
+describe('TaskList icons', () => {
+  it('the + Task button has a decorative icon and keeps its accessible name', () => {
+    render(<Harness onCreate={vi.fn()} />)
+    const button = screen.getByRole('button', { name: '+ Task' })
+    const icon = button.querySelector('svg')
+    expect(icon).not.toBeNull()
+    expect(icon).toHaveAttribute('aria-hidden', 'true')
+  })
+})

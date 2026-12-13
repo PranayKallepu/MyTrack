@@ -1,3 +1,4 @@
+import { ChevronDown, ChevronRight, Plus } from 'lucide-react'
 import { useState } from 'react'
 import type { CategoryNode, PhaseNode, SectionNode, TaskFields, TaskParent } from '../../api/types'
 import ActionsMenu from '../../components/ActionsMenu'
@@ -121,20 +122,24 @@ export default function CategoryView(props: Props) {
             />
             <button
               type="button"
+              aria-label="+ Phase"
               onClick={() => setDialog({ kind: 'newSection', phase })}
-              className="mt-2 rounded px-2 py-1 text-sm text-primary-600 hover:bg-primary-50 max-md:py-3"
+              className="mt-2 inline-flex items-center gap-1 rounded px-2 py-1 text-sm text-primary-600 hover:bg-primary-50 max-md:py-3"
             >
-              + Phase
+              <Plus size={14} aria-hidden="true" />
+              Phase
             </button>
           </PhaseBlock>
         )}
       />
       <button
         type="button"
+        aria-label="+ Section"
         onClick={() => setDialog({ kind: 'newPhase' })}
-        className="mt-3 rounded px-2 py-1 text-sm text-primary-600 hover:bg-primary-50 max-md:py-3"
+        className="mt-3 inline-flex items-center gap-1 rounded px-2 py-1 text-sm text-primary-600 hover:bg-primary-50 max-md:py-3"
       >
-        + Section
+        <Plus size={14} aria-hidden="true" />
+        Section
       </button>
 
       {dialog?.kind === 'newPhase' && (
@@ -256,7 +261,7 @@ function BlockHeader({
         onClick={onToggle}
         className="w-4 text-gray-500 max-md:flex max-md:h-11 max-md:w-8 max-md:items-center max-md:justify-center"
       >
-        {collapsed ? '▸' : '▾'}
+        {collapsed ? <ChevronRight size={16} /> : <ChevronDown size={16} />}
       </button>
       <div className={`min-w-0 flex-1 truncate text-sm ${titleClass}`}>
         <InlineEdit

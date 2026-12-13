@@ -1,3 +1,4 @@
+import { Plus, Settings } from 'lucide-react'
 import { useCallback, useEffect, useState } from 'react'
 import { Link, useParams, useSearchParams } from 'react-router'
 import ErrorState from '../../components/ErrorState'
@@ -75,8 +76,9 @@ export default function WorkspacePage() {
           <ProgressBar progress={project.progress} />
           <Link
             to={`/projects/${project.id}/settings`}
-            className="rounded-md border border-gray-300 bg-white px-3 py-1.5 text-sm text-gray-700 hover:bg-gray-50 max-md:flex max-md:min-h-11 max-md:items-center"
+            className="inline-flex items-center gap-1.5 rounded-md border border-gray-300 bg-white px-3 py-1.5 text-sm text-gray-700 hover:bg-gray-50 max-md:min-h-11"
           >
+            <Settings size={14} aria-hidden="true" />
             Settings
           </Link>
         </div>
@@ -112,10 +114,12 @@ export default function WorkspacePage() {
         </div>
         <button
           type="button"
+          aria-label="+ Category"
           onClick={() => setNewCategory(true)}
-          className="shrink-0 rounded-md px-3 py-1.5 text-sm whitespace-nowrap text-primary-600 hover:bg-primary-50 max-md:py-3"
+          className="inline-flex shrink-0 items-center gap-1 rounded-md px-3 py-1.5 text-sm whitespace-nowrap text-primary-600 hover:bg-primary-50 max-md:py-3"
         >
-          + Category
+          <Plus size={14} aria-hidden="true" />
+          Category
         </button>
       </div>
 

@@ -1,3 +1,4 @@
+import { Archive, Folder, LayoutDashboard, Plus, Settings } from 'lucide-react'
 import { useEffect, useRef } from 'react'
 import { NavLink, useMatch } from 'react-router'
 import SortableList, { DragHandle } from '../components/SortableList'
@@ -61,7 +62,7 @@ export default function Sidebar({
       />
 
       <NavLink to="/" end className={linkClass} onClick={onNavigate}>
-        <span aria-hidden="true">▦</span>
+        <LayoutDashboard size={16} className="shrink-0" />
         <span className="sidebar-label">Dashboard</span>
       </NavLink>
 
@@ -104,7 +105,7 @@ export default function Sidebar({
           onClick={onNewProject}
           className="mt-1 flex w-full items-center gap-2 rounded-md px-2 py-1.5 text-sm text-primary-600 hover:bg-primary-50"
         >
-          <span aria-hidden="true">＋</span>
+          <Plus size={16} className="shrink-0" />
           <span className="sidebar-label">New project</span>
         </button>
       </div>
@@ -127,7 +128,7 @@ export default function Sidebar({
                 onClick={onNavigate}
                 title={category.name}
               >
-                <span aria-hidden="true">▤</span>
+                <Folder size={16} className="shrink-0" />
                 <span className="sidebar-label flex-1 truncate">{category.name}</span>
                 <span className="sidebar-label text-xs text-gray-500 tabular-nums">
                   {category.progress.total ? `${category.progress.percent}%` : '–'}
@@ -146,14 +147,14 @@ export default function Sidebar({
           onClick={onNewCategory}
           className="mt-1 flex w-full items-center gap-2 rounded-md px-2 py-1.5 text-sm text-primary-600 hover:bg-primary-50"
         >
-          <span aria-hidden="true">＋</span>
+          <Plus size={16} className="shrink-0" />
           <span className="sidebar-label">New category</span>
         </button>
       </div>
 
       <div className="mt-auto space-y-1">
         <NavLink to="/archived" className={linkClass} onClick={onNavigate}>
-          <span aria-hidden="true">🗄</span>
+          <Archive size={16} className="shrink-0" />
           <span className="sidebar-label">Archived</span>
         </NavLink>
         {inProject && (
@@ -162,7 +163,7 @@ export default function Sidebar({
             className={linkClass}
             onClick={onNavigate}
           >
-            <span aria-hidden="true">⚙</span>
+            <Settings size={16} className="shrink-0" />
             <span className="sidebar-label">Settings</span>
           </NavLink>
         )}

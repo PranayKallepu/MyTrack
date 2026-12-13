@@ -1,3 +1,4 @@
+import { Plus } from 'lucide-react'
 import { useQuery } from '@tanstack/react-query'
 import { Link, useOutletContext } from 'react-router'
 import { api } from '../../api/endpoints'
@@ -27,9 +28,13 @@ export default function DashboardPage() {
       <div className="flex items-center justify-between">
         <h1 className="text-2xl font-semibold">Dashboard</h1>
         <div className="flex gap-2">
-          <Button onClick={openNewCategory}>+ New category</Button>
-          <Button variant="primary" onClick={openNewProject}>
-            + New project
+          <Button aria-label="+ New category" onClick={openNewCategory}>
+            <Plus size={14} aria-hidden="true" className="mr-1 inline" />
+            New category
+          </Button>
+          <Button variant="primary" aria-label="+ New project" onClick={openNewProject}>
+            <Plus size={14} aria-hidden="true" className="mr-1 inline" />
+            New project
           </Button>
         </div>
       </div>

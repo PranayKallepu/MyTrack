@@ -51,6 +51,7 @@ The agreed stack (React, TypeScript, Vite, Tailwind, FastAPI, PostgreSQL) stays 
 | Server data | TanStack Query | Caching, loading and error states, and refetch after a change, without writing it by hand |
 | Drag and drop | dnd-kit | Accessible sortable lists for reordering |
 | Markdown notes | react-markdown | Safe rendering of notes; no raw HTML |
+| Icons | lucide-react | SVG icons that follow the text colour and theme, replacing emoji and glyph characters; only the icons used are bundled |
 | Forms | Plain controlled inputs | Forms are tiny; a form library is not needed yet |
 | Tests | Vitest + React Testing Library | Same config as Vite |
 | Lint and format | ESLint + Prettier | Standard for TypeScript |

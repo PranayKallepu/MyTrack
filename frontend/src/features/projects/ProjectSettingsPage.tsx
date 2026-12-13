@@ -1,3 +1,4 @@
+import { Plus } from 'lucide-react'
 import { useState } from 'react'
 import { Link, useNavigate, useParams } from 'react-router'
 import type { CategoryNode } from '../../api/types'
@@ -142,7 +143,10 @@ function CategoryManager({
     <section className="rounded-lg border border-gray-200 bg-white p-4">
       <div className="mb-3 flex items-center justify-between">
         <h2 className="font-semibold">Categories</h2>
-        <Button onClick={() => setAdding(true)}>+ Category</Button>
+        <Button aria-label="+ Category" onClick={() => setAdding(true)}>
+          <Plus size={14} aria-hidden="true" className="mr-1 inline" />
+          Category
+        </Button>
       </div>
       {categories.length === 0 && <p className="text-sm text-gray-500">No categories.</p>}
       <SortableList

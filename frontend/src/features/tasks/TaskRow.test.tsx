@@ -86,3 +86,13 @@ describe('TaskRow tap targets below md', () => {
     )
   })
 })
+
+describe('TaskRow drag handle icon', () => {
+  it('draws the grip as an SVG, not a glyph character', () => {
+    const handle = { 'data-handle': 'x' } as unknown as Parameters<typeof TaskRow>[0]['handle']
+    render(<TaskRow task={task} onOpen={vi.fn()} onChange={vi.fn()} handle={handle} />)
+    const grip = screen.getByLabelText(`Reorder ${task.title}`)
+    expect(grip.querySelector('svg')).not.toBeNull()
+    expect(grip).not.toHaveTextContent('⠿')
+  })
+})
